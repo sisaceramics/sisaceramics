@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Si·Sa Ceramics</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Handmade functional ware created in Delft, from wild, Dutch clays, stoneware, and everything in between.">
+<!-- link previews (WhatsApp, Instagram, iMessage…): replace the address with your own domain once it's connected -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Si·Sa Ceramics">
+<meta property="og:description" content="Handmade functional ware created in Delft, from wild, Dutch clays, stoneware, and everything in between.">
+<meta property="og:image" content="https://sisaceramics.com/photos/share-signature.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="628">
+<meta property="og:url" content="https://sisaceramics.com/">
+<link rel="canonical" href="https://sisaceramics.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf8f4; --ink:#2a2926; --soft:#6d6b65; --band:#e5e4df; --rule:#cfcdc6;
+  --button:#2a2926; --on-button:#ffffff; --photo-bg:#e8dfd5;
+  --display:"Josefin Sans","Gill Sans","Gill Sans MT",Futura,"Trebuchet MS",sans-serif;
+  --sans:Lato,"Helvetica Neue",Arial,system-ui,sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  background:var(--bg);
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 3.7rem)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* ---------- Hero: one photo, the studio name set wide across it ---------- */
+.hero{position:relative;height:clamp(360px,min(45vw,calc(100vh - 270px)),760px);height:clamp(360px,min(45vw,calc(100svh - 270px)),760px);background:var(--photo-bg);overflow:hidden}
+.hero .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;opacity:0;transition:opacity 1.2s ease}
+.hero .slide.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.hero .slide{transition:none}}
+.hero-title{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:clamp(2rem,5.5vw,6rem) 1rem 0;color:#f3f2ec;text-align:center;pointer-events:none}
+.hero-title h1{margin:0;font:300 clamp(2rem,6vw,4.8rem)/1 var(--display);letter-spacing:.32em;text-transform:uppercase;padding-left:.32em}
+@media (max-width:600px){.hero{height:clamp(440px,118vw,560px)}.hero-title h1{font-size:clamp(1.3rem,6.2vw,2rem);letter-spacing:.24em;padding-left:.24em}}
+.hero-title p{margin:1.2rem 0 0;font:400 clamp(1rem,1.6vw,1.35rem)/1.35 var(--display);letter-spacing:.16em;text-shadow:0 1px 8px rgba(0,0,0,.25)}   /* a quieter line under the name, still easy to read */
+@media (max-width:600px){.hero-title p{margin-top:.8rem;font-size:clamp(.8rem,3.5vw,.95rem);letter-spacing:.1em}}
+
+/* ---------- Category band ---------- */
+.band{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.band nav{max-width:1760px;margin:0 auto;display:flex;align-items:center;gap:0;overflow-x:auto;scrollbar-width:none;padding:0 clamp(.75rem,2vw,1.75rem)}
+.band nav::-webkit-scrollbar{display:none}
+.band a{flex:none;display:block;padding:1.35rem .85rem;text-decoration:none;font:400 1.15rem/1 var(--display);letter-spacing:.09em;color:var(--ink);white-space:nowrap}
+.band a:hover{text-decoration:underline;text-underline-offset:.45em;text-decoration-thickness:1px}
+.band a{font-weight:300}
+.band a[aria-current="page"]{font-weight:600;text-decoration:none}
+.band .sep{flex:none;width:1px;height:1.4rem;background:var(--ink);opacity:.7;margin:0 1.1rem}
+
+/* ---------- Shop ---------- */
+.wrap{max-width:1760px;margin:0 auto;padding:0 clamp(1.25rem,2.6vw,2.4rem)}
+#shop{padding:clamp(2.5rem,5vw,4rem) 0 clamp(4rem,8vw,7rem)}
+.crumbs{margin:0 0 .35rem;font:400 .95rem/1.4 var(--display);letter-spacing:.08em;color:var(--soft)}
+.crumbs a{text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+/* the underlined menu item names the page, so page titles are kept only for screen readers */
+#view-title,#about-h{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+#view-intro{margin:0 auto 1.75rem;color:var(--soft);max-width:60ch;text-align:center;font:400 1.02rem/1.5 var(--display);letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.6rem 1.25rem;margin-top:1.75rem}
+.catnav{display:flex;justify-content:space-between;gap:1rem;margin-top:1.5rem;font:400 1rem/1 var(--display);letter-spacing:.09em}
+.catnav + .grid{margin-top:1.25rem}
+.grid + .catnav{margin-top:3rem}
+.catnav a{text-decoration:none;color:var(--ink);padding:.5rem 0;display:inline-block}
+.catnav a:hover,.catnav a:focus-visible{text-decoration:underline;text-underline-offset:.45em;text-decoration-thickness:1px}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem .9rem}.card h3{font-size:1.08rem}}
+.card{display:block;text-decoration:none}
+.group{margin:2.75rem 0 0;padding-top:1.25rem;border-top:1px solid var(--rule);font:400 1.15rem/1.2 var(--display);letter-spacing:.1em}
+.group + .grid,.group + .gallery-grid{margin-top:1.25rem}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:dense;gap:6px;margin-top:2rem}
+.gtile{position:relative;overflow:hidden;cursor:zoom-in;opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s ease}
+.gtile.in{opacity:1;transform:none}
+.gtile.big-left{grid-column:1 / span 2;grid-row:span 2}
+.gtile.big-right{grid-column:2 / span 2;grid-row:span 2}
+.gtile:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.gtile{opacity:1;transform:none;transition:none}}
+/* full-screen viewer */
+.lbox{position:fixed;inset:0;z-index:30;background:#121211;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
+.lbox.open{opacity:1;visibility:visible;transition:opacity .35s ease}
+.lbox img{max-width:min(92vw,1400px);max-height:86vh;width:auto;height:auto;object-fit:contain;display:block}
+.lbox button{position:absolute;background:none;border:0;color:#f3f2ec;font:400 1.05rem/1 var(--display);letter-spacing:.09em;padding:1rem;cursor:pointer;opacity:.75}
+.lbox button:hover,.lbox button:focus-visible{opacity:1}
+.lbox button:focus-visible{outline:1px solid #f3f2ec;outline-offset:-4px}
+.lbox .lb-close{top:calc(env(safe-area-inset-top,0px) + .5rem);right:.75rem}
+.lbox .lb-prev{left:.5rem;top:50%;transform:translateY(-50%)}
+.lbox .lb-next{right:.5rem;top:50%;transform:translateY(-50%)}
+.lbox .lb-count{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 1.25rem);left:0;right:0;text-align:center;color:#f3f2ec;opacity:.6;font:400 .9rem/1 var(--display);letter-spacing:.12em}
+/* speech-bubble tooltip that follows the pointer over gallery photos */
+.gtip{position:fixed;z-index:20;left:0;top:0;padding:0;color:#fff;text-shadow:0 0 6px rgba(0,0,0,.55),0 1px 2px rgba(0,0,0,.45);font:400 1.05rem/1.35 var(--display);letter-spacing:.09em;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .3s ease}
+.gtip.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.gtip{transition:none}}
+.gallery-grid img{width:100%;aspect-ratio:1;object-fit:cover;background:var(--photo-bg)}
+@media (max-width:720px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.gtile.big-left,.gtile.big-right{grid-column:1 / span 2}}
+.card .ph{position:relative;aspect-ratio:1;background:var(--photo-bg);overflow:hidden}
+.card .ph .alt{position:absolute;inset:0;opacity:0;transition:opacity 1s ease,transform .5s ease}
+@media (hover:hover){.card:hover .ph .alt{opacity:1}}
+.card:focus-visible .ph .alt{opacity:1}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.card:hover img{transform:scale(1.025)}
+@media (prefers-reduced-motion:reduce){.card img{transition:none}.card:hover img{transform:none}}
+.card h3{margin:.9rem 0 .25rem;font:400 1.2rem/1.3 var(--display);letter-spacing:.05em}
+.card p{margin:0;color:var(--soft);font-size:1rem}
+
+/* ---------- Piece page ---------- */
+.piece{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(1.5rem,4vw,4rem);margin-top:1.75rem;align-items:start}
+@media (max-width:860px){.piece{grid-template-columns:1fr}}
+.piece .main{aspect-ratio:1;background:var(--photo-bg)}
+.piece .main img{width:100%;height:100%;object-fit:cover}
+.thumbs{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.75rem}
+.thumbs button{padding:0;border:0;background:none;cursor:pointer;width:4.5rem;aspect-ratio:1;opacity:.55}
+.thumbs button[aria-pressed="true"]{opacity:1;outline:1px solid var(--ink);outline-offset:2px}
+.thumbs button:hover{opacity:1}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.info h2{margin:0;font:400 clamp(1.6rem,2.6vw,2.1rem)/1.25 var(--display);letter-spacing:.08em}
+.info .price{margin:.5rem 0 0;font-size:1.2rem}
+.info .price.sold{color:var(--soft)}
+.info .details{margin:1.5rem 0 0;color:var(--soft);font-size:.98rem}
+.info .desc{margin:.6rem 0 1.75rem;max-width:44ch;line-height:1.6}
+.info .desc p{margin:0 0 .35rem;font:400 1.02rem/1.55 var(--display);letter-spacing:.04em}
+.btn{display:inline-flex;align-items:center;min-height:3rem;padding:.6rem 0;text-decoration:none;font:400 1.08rem/1 var(--display);letter-spacing:.09em;color:var(--ink);background:none;border:0;box-shadow:none;cursor:pointer}
+.btn{text-decoration:underline;text-underline-offset:.45em;text-decoration-thickness:1px}
+.btn:hover,.btn:focus-visible{text-decoration-thickness:2px}
+.btn[aria-disabled="true"]{color:var(--soft);cursor:default;text-decoration:none}
+.info .note{margin:1.75rem 0 0;padding-top:1.25rem;border-top:1px solid var(--rule);color:var(--soft);font-size:.95rem;max-width:44ch}
+.info .note p{margin:0 0 .6rem;padding-left:.9em;text-indent:-.9em}
+
+/* ---------- About: one quiet column of text ---------- */
+#about-page{background:var(--bg);padding:clamp(2.5rem,5vw,4rem) 0 clamp(4rem,9vw,7.5rem)}
+.col{max-width:44rem;margin:0 auto;padding:0 1.5rem}
+.col h2{margin:0 0 2rem;font:400 1.65rem/1.25 var(--display);letter-spacing:.1em}
+#shop .gallery-grid,#shop .wall,#view > .grid:first-child{margin-top:0}
+#view-intro:not([hidden]) + #view > .grid:first-child{margin-top:1.5rem}
+.col p{margin:0 0 1.6rem;line-height:2.1}
+.col h3{margin:2.75rem 0 .5rem;font:700 1rem/1.4 var(--sans)}
+.col h3 + p{margin-bottom:0;line-height:1.9}
+
+footer{background:var(--bg);border-top:1px solid var(--rule);padding:2.5rem 0 3rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;align-items:baseline}
+footer .name{font:300 1.15rem/1 var(--display);letter-spacing:.1em}
+footer .foot-note{font:400 .9rem/1 var(--display);letter-spacing:.06em}
+footer span{color:var(--soft)}
+/* signature logo */
+.band a.logo{display:flex;align-items:center;padding:.65rem .9rem .65rem .25rem;margin-right:.35rem}
+.band a.logo:hover{text-decoration:none;opacity:.7}
+.band .sig{width:3.2rem;height:auto;display:block;color:var(--ink)}
+footer .foot-name{display:flex;align-items:center;gap:.9rem}
+footer .sig{width:2.8rem;height:auto;color:var(--ink)}
+footer .foot-links{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;align-items:baseline;font:400 .95rem/1 var(--display);letter-spacing:.08em}
+footer .foot-links a{color:var(--ink);text-decoration:none}
+footer .foot-links a:hover{text-decoration:underline;text-underline-offset:.4em}
+footer .wrap{align-items:center}
+/* Collections: three large tiles */
+.grid.grid-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:2.6rem 1.5rem}
+@media (max-width:720px){.grid.grid-3{grid-template-columns:1fr;gap:2.2rem}}
+/* arrows under a piece */
+.piece + .catnav{margin-top:3.5rem}
+.catnav > span{min-width:0;max-width:50%}
+.catnav a{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+/* phone: the whole menu visible, wrapping onto two lines */
+@media (max-width:720px){
+  .band nav{flex-wrap:wrap;overflow:visible;padding:.3rem .6rem .4rem;row-gap:0}
+  .band a{padding:.7rem .5rem;font-size:.95rem}
+  .band .sep{display:none}
+  .band a.logo{padding:.5rem .6rem .5rem .3rem}
+  .band .sig{width:2.7rem}
+}
+/* All page: the same wall as the Gallery, 4 across */
+.wall-home .gtile{cursor:pointer;display:block}
+.wall-home .gtile .alt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}
+@media (hover:hover){.wall-home .gtile:hover .alt{opacity:1}}
+.wall-home .gtile:focus-visible .alt{opacity:1}
+@media (prefers-reduced-motion:reduce){.wall-home .gtile .alt{transition:none}}
+/* piece page: all photos side by side in a row that scrolls sideways (swipe, trackpad or the arrows) */
+.piece .pwrap{position:relative;min-width:0}
+.piece .photos{display:flex;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:6px;scroll-behavior:smooth}
+.piece .photos::-webkit-scrollbar{display:none}
+.piece .photos img{flex:0 0 86%;width:86%;min-width:0;scroll-snap-align:start;aspect-ratio:1;object-fit:cover;display:block;background:var(--photo-bg);cursor:zoom-in}
+.piece .photos.single img{flex-basis:100%;width:100%}
+.piece .photos img:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.piece .info{align-self:start}
+.pwrap .pnav{position:absolute;top:50%;transform:translateY(-50%);height:2.4rem;padding:0 .55rem;border:0;border-radius:0;background:transparent;color:#fff;text-shadow:0 0 6px rgba(0,0,0,.55),0 1px 2px rgba(0,0,0,.45);font:400 1.25rem/1 var(--display);letter-spacing:.06em;cursor:pointer;display:none;align-items:center;justify-content:center;transition:opacity .2s}
+.pwrap .pnav.prev{left:.75rem}.pwrap .pnav.next{right:.75rem}
+.pwrap .pnav[hidden]{display:none!important}
+@media (hover:hover){.pwrap .pnav{display:flex;opacity:0}.pwrap:hover .pnav,.pwrap .pnav:focus-visible{opacity:1}}
+/* category pages: the same wall, last row centred */
+.cat-wall{--cg:clamp(10px,1.2vw,18px);display:flex;flex-wrap:wrap;justify-content:flex-start;gap:var(--cg);padding:0 var(--side);margin-bottom:3rem}   /* same side margins and gaps as the About wall */
+.cat-wall .gtile{flex:0 0 calc((100% - 3 * var(--cg)) / 4);display:block;cursor:pointer;text-decoration:none;color:var(--ink)}
+.cat-wall .ph{position:relative;display:block}
+.cat-wall .ph img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--photo-bg)}
+.cat-wall .ph .alt{position:absolute;inset:0;height:100%;opacity:0;transition:opacity 1s ease}
+@media (hover:hover){.cat-wall .gtile:hover .alt{opacity:1}}
+.cat-wall .gtile:focus-visible .alt{opacity:1}
+.cat-wall .cap{display:none}
+@media (hover:none){.cat-wall .cap{display:block;padding:.55rem .1rem 1rem;font:400 .9rem/1.3 var(--display);letter-spacing:.05em}}
+@media (max-width:720px){.cat-wall{--cg:8px;padding:0 var(--side)}.cat-wall .gtile{flex-basis:calc((100% - var(--cg)) / 2)}}
+@media (prefers-reduced-motion:reduce){.cat-wall .ph .alt{transition:none}}
+.cat-wall + .catnav{margin-top:3rem}
+/* bottom of a category: [← previous]  intro  [next →] */
+.catnav.with-intro{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem 2rem}
+.catnav.with-intro > span:last-child{text-align:right}
+.catnav .cn-intro{margin:0;max-width:44ch;text-align:center;color:var(--soft);font:400 .95rem/1.5 var(--sans);letter-spacing:0}
+@media (max-width:720px){.catnav.with-intro{grid-template-columns:1fr 1fr}.catnav .cn-intro{grid-column:1 / -1;order:-1;justify-self:center}}
+/* centred menu on wide screens, logo on the left */
+@media (min-width:1000px){
+  .band nav{justify-content:center;position:relative;padding-left:7rem;padding-right:7rem}
+  .band a.logo{position:absolute;left:clamp(.75rem,2vw,1.75rem);top:50%;transform:translateY(-50%)}
+}
+/* soft page fade */
+@keyframes pgIn{from{opacity:0}to{opacity:1}}
+.pg-in{animation:pgIn .3s ease}
+/* photos fade in once loaded */
+#view img:not(.alt){transition:opacity .6s ease}
+#view img:not(.loaded){opacity:0}
+@media (prefers-reduced-motion:reduce){.pg-in{animation:none}#view img:not(.alt){transition:none}}
+/* ↑ Top */
+.totop{text-decoration:none;color:var(--soft);font:400 .95rem/1 var(--display);letter-spacing:.09em;padding:.5rem 0;display:inline-block}
+.totop:hover,.totop:focus-visible{color:var(--ink);text-decoration:underline;text-underline-offset:.45em;text-decoration-thickness:1px}
+.catnav:has(.top-mid){display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.catnav:has(.top-mid) > span:last-child{text-align:right}
+.catnav .top-mid{text-align:center}
+.top-alone{text-align:center;margin:3rem 0 0}
+@media (max-width:720px){.catnav:has(.top-mid){grid-template-columns:1fr 1fr}.catnav .top-mid{grid-column:1 / -1;order:3;margin-top:1rem}}
+/* About photo: the story appears as a hover label; on phones as a caption */
+.about-photo{margin:0 0 2.5rem;position:relative;cursor:zoom-in}
+.about-photo img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block;background:var(--photo-bg)}
+.about-photo figcaption{display:none;margin:.7rem 0 0;color:var(--soft);font:400 .95rem/1.5 var(--sans)}
+@media (hover:none){.about-photo figcaption{display:block}}
+.gtip.long{white-space:normal;width:max-content;max-width:min(26rem,80vw)}
+.wall.gallery-page,#shop .wall.gallery-page{--wg:clamp(10px,1.2vw,18px);padding:0 var(--side);margin-top:3rem;margin-bottom:3rem}
+@media (max-width:720px){.wall.gallery-page,#shop .wall.gallery-page{--wg:8px;padding:0 var(--side)}}
+#shop .wall.gallery-page.wall-home{margin-top:0}
+/* home and collection walls step out of the page padding, so their edges line up exactly with the About wall */
+#shop .wall-home,#shop .cat-wall{margin-left:calc(-1 * clamp(1.25rem,2.6vw,2.4rem));margin-right:calc(-1 * clamp(1.25rem,2.6vw,2.4rem))}
+.lbox .lb-frame{position:relative;display:block;line-height:0}
+.lbox .lb-cap{position:absolute;left:0;right:0;bottom:0;margin:0;padding:4.5rem clamp(1rem,2.5vw,1.75rem) clamp(1rem,2.2vw,1.5rem);background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.5));color:#f3f2ec;font:400 clamp(.95rem,1.4vw,1.2rem)/1.4 var(--display);letter-spacing:.04em;text-align:left;pointer-events:none}
+@media (hover:hover){.lbox .lb-cap{opacity:0;transition:opacity .4s ease}.lbox .lb-frame:hover .lb-cap{opacity:1}}
+.lbox.single .lb-prev,.lbox.single .lb-next,.lbox.single .lb-count{display:none}
+.about-archive{margin:3rem 0 0}
+.about-wild{margin:2.5rem 0}
+.about-archive{cursor:zoom-in}
+.gtip u{text-underline-offset:.2em;text-decoration-thickness:1px}
+.about-archive figcaption a{color:inherit;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.lbox .lb-cap a{color:inherit;pointer-events:auto;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+/* photo walls (home, gallery, about): blocks of square photos in mixed sizes, every block a full row */
+.wall{--wg:6px;display:flex;flex-direction:column;gap:var(--wg);margin-top:2rem}
+@media (max-width:720px){.wall{--wg:4px}}
+.wblock{display:grid;gap:var(--wg)}
+.wblock .gtile{aspect-ratio:1;margin:0;min-width:0}
+.wblock .gtile > img:first-child{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;display:block;background:var(--photo-bg)}
+.wblock .gtile.wbig{aspect-ratio:auto;grid-row:1 / -1}
+.b-A3{grid-template-columns:2fr 1fr;grid-template-rows:auto auto}.b-A3 .wbig{grid-column:1}
+.b-A3.r{grid-template-columns:1fr 2fr}.b-A3.r .wbig{grid-column:2}
+.b-D4{grid-template-columns:3fr 1fr;grid-template-rows:auto auto auto}.b-D4 .wbig{grid-column:1}
+.b-D4.r{grid-template-columns:1fr 3fr}.b-D4.r .wbig{grid-column:2}
+.b-B2{grid-template-columns:1fr 1fr}.b-C3{grid-template-columns:repeat(3,1fr)}.b-E4{grid-template-columns:repeat(4,1fr)}.b-F1{grid-template-columns:1fr}
+.wall .about-photo figcaption{display:none}
+.wall-about{margin:0 0 3rem}
+#about-page .wall-about{max-width:1760px;margin-left:auto;margin-right:auto}   /* same page width as the shop, so edges match on very wide screens */
+.wblock.b-F1 .gtile.wide{aspect-ratio:16 / 9}   /* full-width photos (portrait, shīsā) in landscape */
+/* About on phones: a one-column story, the line under each photo */
+.wall-about.story{--wg:1.75rem}
+.wall-about.story .wblock .gtile{aspect-ratio:auto}
+.wall-about.story .wblock .gtile > img:first-child{height:auto;aspect-ratio:1}
+.wall-about.story .wblock .gtile.wide > img:first-child{aspect-ratio:16 / 9}
+.wall-about.story .about-photo figcaption{display:block;margin:.6rem .25rem 0;color:var(--soft);font:400 .95rem/1.45 var(--display);letter-spacing:.04em}
+/* phones: the lines under the photos read plain, without brackets */
+.wall-about.story .about-photo figcaption a{color:var(--ink)}
+/* photo credit on the portrait: bottom right on the photo, under the caption on phones */
+.about-me{position:relative}
+.about-me .credit{position:absolute;right:.6rem;top:.5rem;text-shadow:0 0 4px rgba(0,0,0,.45);z-index:2;color:#f3f2ec;font:400 .78rem/1.3 var(--sans);letter-spacing:.02em;opacity:.85}
+.about-me .credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.about-me .credit a:hover{opacity:1}
+.wall-about.story .about-me .credit{font-size:.72rem}
+/* the portrait's line sits on the photo (laptops), so visitors see that the photos have words */
+.wall-about:not(.story) .about-me figcaption{display:block;position:absolute;left:0;right:0;bottom:0;margin:0;padding:4.5rem clamp(1rem,2.5vw,1.75rem) clamp(1rem,2.2vw,1.5rem);background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.45));color:#f3f2ec;font:400 clamp(.95rem,1.4vw,1.2rem)/1.4 var(--display);letter-spacing:.04em;pointer-events:none}
+/* piece pages, breadcrumb and the arrows line up with the photo walls (walls = page padding + this) */
+#shop .piece,#shop .catnav,#shop #crumbs{padding-left:max(0px,calc(var(--side) - clamp(1.25rem,2.6vw,2.4rem)));padding-right:max(0px,calc(var(--side) - clamp(1.25rem,2.6vw,2.4rem)))}
+@media (max-width:720px){#shop .piece,#shop .catnav,#shop #crumbs{padding-left:0;padding-right:0}}
+/* piece page: photos stacked in one column, all the text in the other column, staying in place while you scroll */
+@media (min-width:861px){
+  .piece{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+  .piece .photos{flex-direction:column;overflow:visible;scroll-snap-type:none}
+  .piece .photos img,.piece .photos.single img{flex:none;width:100%}
+  .pwrap .pnav{display:none!important}
+  .piece .info{position:sticky;top:6rem}
+  .piece .info .desc{margin:1.4rem 0 0}
+  .piece .info .facts{margin:1.4rem 0 0}
+  .piece .info .note{max-width:none}
+}
+/* piece arrows: top right on laptops, at the bottom on phones */
+#crumbs .topnav{display:none}
+#crumbs[hidden]{display:none!important}
+@media (max-width:720px){#crumbs{display:none!important}}   /* phones: the arrows sit at the bottom, the menu shows the collection */   /* hidden means hidden, also when the arrow row uses a grid */
+#crumbs:has(.topnav){display:none!important}   /* the arrows to the previous and next piece sit at the bottom of the page, on laptops and phones */
+/* buy button: a quiet box with a thin line, filled on hover */
+.info .btn{display:inline-flex;align-items:center;justify-content:center;min-width:12rem;min-height:3.1rem;padding:.8rem 2rem;border:1px solid var(--ink);text-decoration:none;font:400 1.02rem/1 var(--display);letter-spacing:.14em;color:var(--ink);background:transparent;transition:background .25s ease,color .25s ease}
+.info .btn:hover,.info .btn:focus-visible{background:var(--ink);color:var(--bg);text-decoration:none}
+.piece .info .btn{min-width:14rem;margin-top:.4rem}
+@media (min-width:861px){.piece .info .btn,.piece .info .btns{margin-top:2.4rem}.piece .info .btns .btn{margin-top:0}}
+.info .btns{display:flex;flex-wrap:wrap;gap:.75rem;justify-self:start}
+.info .btns .btn{margin-top:0}
+@media (max-width:720px){.info .btns{display:grid;grid-template-columns:1fr;width:100%;margin-top:.4rem}.info .btns .btn{width:100%}}   /* more room between the material line and the button */
+.info .btn[aria-disabled="true"]{border-color:var(--rule);color:var(--soft);background:transparent;cursor:default}
+@media (max-width:720px){.info .btn{display:flex;width:100%}}
+.hero .nw{white-space:nowrap}   /* if the tagline wraps, it breaks after the comma */
+:root{--side:clamp(0rem,18vw,24rem)}   /* side margin of every photo wall and piece page: change it here */
+/* ---------- phones ---------- */
+@media (max-width:720px){
+  :root{--side:1.25rem}   /* one margin everywhere: walls, piece pages, arrows, footer */
+  .hero{height:clamp(220px,62vw,300px)}   /* the title photo takes about a third of the screen, not two thirds */
+  .band nav{justify-content:space-between;padding:.25rem .75rem .3rem}
+  .band a{padding:.85rem .45rem;font-size:1rem}
+  #shop,#about-page{padding-top:1.25rem}   /* less empty space under the menu */
+  #about-page .wall.gallery-page{margin-top:0}
+  #view-intro{margin-bottom:1.25rem}
+  .wall-about.story{--wg:2.25rem}
+  .wall-about.story .about-photo figcaption{margin:.7rem 0 0;font-size:1rem;line-height:1.5}
+  footer .foot-links{gap:0 1.5rem}
+  footer .foot-links a{display:inline-block;padding:.7rem 0}   /* bigger tap area */
+}
+.info .desc .prose{font:400 1.05rem/1.65 var(--sans);letter-spacing:0;margin:0 0 .35rem}   /* a written description reads as a sentence */
+.info .facts{display:block;margin:1.4rem 0 1.75rem;font:400 .98rem/1.5 var(--sans)}
+.info .facts dt{margin:0 0 .15rem}
+.info .facts dd + dt{margin-top:.9rem}
+.info .facts dt{color:var(--soft)}
+.info .facts dd{margin:0;color:var(--ink)}
+.info .facts dd span{display:block}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img class="slide on" src="photos/title-signature.jpg" alt="The maker’s signature scratched into the bare red clay of a cup." width="1700" height="898">
+  <div class="hero-title">
+    <h1 data-bind="studioName">Si·Sa Ceramics</h1>
+    <p><span class="nw">Handmade functional ware,</span> <span class="nw">created in Delft</span></p>
+  </div>
+</header>
+
+<div class="band">
+  <nav aria-label="Shop" id="band-nav"></nav>
+</div>
+
+<main>
+  <section id="shop" aria-labelledby="view-title">
+    <div class="wrap">
+      <p class="crumbs" id="crumbs" hidden></p>
+      <h2 id="view-title">All pieces</h2>
+      <p id="view-intro" hidden></p>
+      <div id="view"></div>
+    </div>
+  </section>
+
+  <section id="about-page" aria-labelledby="about-h">
+    <div class="wall gallery-page wall-about">
+      <figure class="gtile in about-photo about-me wide" data-fixed="1" data-cat="Silvia, a ceramicist based in Delft, the Netherlands">
+      <img src="photos/silvia-throwing-wide.jpg" alt="Silvia throwing on the potter’s wheel, hands in the clay, smiling." width="1920" height="1080">
+      <figcaption>Silvia, a ceramicist based in Delft, the Netherlands</figcaption>
+      <span class="credit">Photo credit: Liam McClain</span>
+    </figure>
+      <figure class="gtile in about-photo" data-small="1" data-cat="started with ceramics in 2024 at Asahiyaki pottery in Uji, Japan" data-u="Asahiyaki pottery" data-href="https://asahiyaki.com/index_shop.php?lang=en">
+      <img src="photos/cuppies1.jpg" alt="Two of my first pieces, made in Uji, Japan: a pair of blue glazed cups on a grey cloth against a dark background." width="1400" height="1400">
+      <figcaption>started with ceramics in 2024 at Asahiyaki pottery in Uji, Japan</figcaption>
+    </figure>
+      <figure class="gtile in about-photo about-delft" data-small="1" data-cat="now working at Potterij onder de Moerbeiboom" data-u="Potterij onder de Moerbeiboom" data-href="https://www.potterijmoerbeiboom.nl/">
+      <img src="photos/cupLine.jpg" alt="A dark grey stoneware cup with a sweep of blue glaze across the top." width="1400" height="1400" loading="lazy">
+      <figcaption>now working at Potterij onder de Moerbeiboom</figcaption>
+    </figure>
+      <figure class="gtile in about-photo about-coil" data-small="1" data-cat="some experience with coiling">
+      <img src="photos/ramen1.jpg" alt="Two stacked bowls with brushed blue bands, made in Japan, on a grey cloth against a dark background." width="1400" height="1400" loading="lazy">
+      <figcaption>some experience with coiling</figcaption>
+    </figure>
+      <figure class="gtile in about-photo about-wheel" data-small="1" data-cat="but mostly working on the wheel">
+      <img src="photos/bowlsCard.jpg" alt="Two speckled celadon bowls, one tipped on its side to show the thrown foot ring." width="1400" height="1400" loading="lazy">
+      <figcaption>but mostly working on the wheel</figcaption>
+    </figure>
+      <figure class="gtile in about-photo about-kintsugi" data-small="1" data-cat="and occasionally practising kintsugi">
+      <img src="photos/kintsugi.jpg" alt="My first kintsugi: a celadon bowl with its cracks repaired in gold." width="1400" height="1400" loading="lazy">
+      <figcaption>and occasionally practising kintsugi</figcaption>
+    </figure>
+      <figure class="gtile in about-photo about-shisa wide" data-cat="shīsā, traditional Okinawan guardians, for inspiration and protection">
+      <img src="photos/shisa-wide.jpg" alt="A row of colourful clay shīsā guardian figures on a stone wall under an old tiled roof in Okinawa." width="1920" height="1080" loading="lazy">
+      <figcaption>shīsā, traditional Okinawan guardians, for inspiration and protection</figcaption>
+    </figure>
+      <figure class="gtile in about-photo about-wild" data-cat="exploring unfiltered, local wild clays">
+      <img src="photos/tealbowl2.jpg" alt="The underside of a small bowl in red wild clay, with throwing rings, a scratched maker's mark and a teal glaze around the rim, on a woven mat." width="1400" height="1400" loading="lazy">
+      <figcaption>exploring unfiltered, local wild clays</figcaption>
+    </figure>
+      <figure class="gtile in about-photo about-slip" data-small="1" data-cat="experimenting with wild clay slips on stoneware">
+      <img src="photos/vase3a.jpg" alt="A wide, rounded stoneware vase covered in sweeping strokes of dark brown and cream wild clay slip." width="1400" height="1400" loading="lazy">
+      <figcaption>experimenting with wild clay slips on stoneware</figcaption>
+    </figure>
+      <figure class="gtile in about-photo about-pin" data-small="1" data-cat="and sometimes stealing ideas from Pinterest ;)">
+      <img src="photos/kitty.jpg" alt="A flat stoneware plate with a playful grey cat drawn in glaze, its whiskers scratched into the clay." width="1400" height="1400" loading="lazy">
+      <figcaption>and sometimes stealing ideas from Pinterest ;)</figcaption>
+    </figure>
+      <figure class="gtile in about-photo about-custom" data-cat="custom requests welcome" data-u="custom requests" data-href="email">
+      <img src="photos/custom-bowls.jpg" alt="Three bowls in sunlight, each with one brushed line: dark blue, yellow and red." width="1400" height="1400" loading="lazy">
+      <figcaption>custom requests welcome</figcaption>
+    </figure>
+      <figure class="gtile in about-photo about-contact" data-small="1" data-last="1" data-cat="questions? send me an email or a message on Instagram" data-u="email|Instagram">
+      <img src="photos/cup-blue-line.jpg" alt="A small cream cup with a wide band of dark blue glaze." width="1400" height="1400" loading="lazy">
+      <figcaption>questions? send me an email or a message on Instagram</figcaption>
+    </figure>
+      <figure class="gtile in about-photo about-archive" data-cat="the full archive lives on my Instagram" data-u="Instagram">
+      <img src="photos/matcha3.jpg" alt="A pale celadon bowl lying on its side, showing its dark foot ring." width="1400" height="1400">
+      <figcaption>[the full archive lives on my Instagram]</figcaption>
+    </figure>
+    </div>
+    <h2 id="about-h">About</h2>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="foot-name"><svg class="sig" viewBox="956 1439 1556 824" aria-hidden="true" focusable="false"><path d="M2459.6,2232.8C2454.7,2231.8 2453.9,2231.1 2430.9,2210.9C2400.4,2184.0 2202.5,2009.3 2179.4,1989.0C2172.9,1983.2 2113.7,1931.0 2048.0,1873.0C1982.3,1815.1 1922.9,1762.6 1916.0,1756.5C1874.0,1719.0 1775.9,1633.0 1775.3,1633.0C1774.8,1633.0 1771.1,1638.7 1767.0,1645.6C1762.9,1652.5 1756.8,1662.2 1753.5,1667.1C1750.2,1672.1 1745.7,1678.9 1743.6,1682.3C1720.8,1718.5 1711.5,1732.2 1705.1,1739.3C1701.8,1742.9 1696.8,1749.3 1694.0,1753.4C1691.2,1757.6 1684.0,1767.5 1678.0,1775.4C1672.0,1783.4 1664.0,1794.5 1660.4,1800.2C1656.7,1805.9 1652.0,1812.5 1650.0,1815.0C1648.0,1817.5 1642.8,1824.5 1638.4,1830.5C1634.1,1836.5 1627.8,1844.9 1624.4,1849.0C1621.1,1853.1 1612.2,1864.8 1604.7,1875.0C1597.1,1885.2 1588.2,1897.1 1584.7,1901.4C1581.3,1905.8 1575.7,1913.4 1572.2,1918.4C1568.7,1923.4 1563.0,1930.9 1559.5,1935.0C1549.5,1946.7 1533.3,1966.2 1519.2,1983.6C1515.7,1987.8 1510.6,1993.9 1508.0,1996.9C1482.8,2025.8 1472.3,2037.6 1465.2,2044.9C1456.9,2053.3 1444.0,2068.8 1428.0,2089.4C1423.3,2095.5 1414.5,2105.6 1408.5,2112.0C1392.1,2129.3 1379.3,2143.6 1371.5,2153.6C1367.7,2158.5 1360.7,2166.6 1356.0,2171.5C1345.2,2182.9 1341.1,2188.1 1338.0,2194.3C1334.2,2201.8 1329.3,2205.3 1322.0,2205.8C1317.0,2206.2 1315.4,2205.8 1311.6,2203.6C1309.2,2202.2 1306.2,2199.5 1305.0,2197.6C1302.2,2193.0 1301.4,2185.3 1303.1,2179.3C1304.7,2173.5 1313.6,2161.5 1327.1,2147.0C1332.5,2141.2 1340.2,2132.4 1344.2,2127.3C1352.9,2116.3 1369.0,2098.2 1381.2,2085.6C1386.1,2080.6 1393.8,2071.8 1398.3,2066.0C1415.3,2044.1 1427.8,2029.1 1438.0,2018.4C1454.0,2001.6 1472.0,1981.2 1486.5,1963.5C1489.8,1959.5 1497.5,1950.2 1503.5,1943.0C1509.5,1935.7 1517.0,1926.8 1520.0,1923.0C1523.1,1919.3 1528.1,1913.4 1531.1,1909.9C1534.2,1906.4 1539.0,1900.0 1541.9,1895.8C1544.7,1891.5 1549.1,1885.5 1551.6,1882.5C1554.1,1879.4 1560.4,1871.0 1565.7,1863.7C1575.9,1849.9 1589.8,1831.6 1595.9,1824.1C1597.9,1821.7 1603.5,1814.2 1608.5,1807.4C1613.5,1800.7 1619.4,1792.5 1621.8,1789.3C1624.2,1786.1 1628.9,1779.2 1632.4,1774.0C1635.8,1768.8 1642.5,1759.5 1647.2,1753.4C1651.8,1747.4 1659.0,1737.7 1663.0,1731.9C1667.0,1726.2 1672.7,1718.8 1675.7,1715.5C1678.7,1712.3 1683.0,1706.6 1685.4,1703.0C1693.0,1691.6 1707.6,1668.7 1710.5,1663.5C1712.0,1660.8 1715.6,1655.3 1718.5,1651.5C1721.4,1647.7 1725.8,1640.8 1728.4,1636.2C1731.0,1631.6 1736.1,1623.3 1739.7,1617.7C1744.0,1611.0 1745.9,1607.2 1745.4,1606.3C1744.3,1604.8 1715.1,1579.0 1714.4,1579.0C1714.2,1579.0 1677.7,1611.5 1633.3,1651.2C1588.9,1691.0 1546.5,1728.9 1539.0,1735.6C1531.6,1742.2 1512.0,1759.8 1495.5,1774.6C1478.9,1789.4 1436.0,1827.9 1400.0,1860.1C1310.5,1940.2 1239.4,2003.8 1222.0,2019.4C1101.8,2127.1 1018.3,2201.5 1015.5,2203.4C998.9,2214.7 979.3,2195.5 989.6,2178.1C990.6,2176.3 996.7,2170.3 1003.0,2164.6C1009.3,2158.9 1030.1,2140.4 1049.1,2123.4C1068.1,2106.4 1109.0,2069.8 1140.1,2041.9C1193.7,1993.9 1264.3,1930.7 1388.0,1820.0C1418.5,1792.7 1463.3,1752.6 1487.5,1730.9C1511.7,1709.3 1552.9,1672.4 1579.0,1649.0C1605.1,1625.6 1633.0,1600.6 1641.0,1593.5C1649.0,1586.3 1668.3,1569.0 1683.8,1555.0C1699.4,1541.0 1714.2,1527.8 1716.7,1525.8C1728.2,1516.7 1742.2,1519.6 1747.5,1532.2C1749.7,1537.7 1749.4,1542.1 1746.1,1548.3L1743.2,1553.8L1752.8,1562.1C1768.5,1575.8 1766.1,1575.2 1771.8,1566.8C1774.5,1562.8 1778.9,1555.2 1781.5,1550.1C1784.1,1544.9 1789.7,1535.4 1793.9,1529.1C1802.0,1517.1 1811.3,1500.6 1817.3,1487.9C1824.7,1472.2 1836.9,1465.6 1848.6,1470.9C1859.9,1476.0 1862.5,1490.8 1854.0,1501.5C1852.4,1503.5 1847.6,1511.7 1843.4,1519.8C1839.2,1527.8 1831.6,1540.7 1826.6,1548.4C1821.5,1556.2 1815.9,1565.5 1814.3,1569.1C1812.6,1572.8 1808.5,1579.7 1805.3,1584.6C1797.9,1595.5 1795.6,1600.0 1796.7,1600.9C1797.8,1601.9 1837.5,1636.8 1848.0,1646.0C1852.7,1650.2 1866.2,1662.1 1878.0,1672.5C1926.2,1715.0 2325.3,2067.1 2336.0,2076.6C2342.3,2082.2 2374.9,2111.0 2408.5,2140.5C2442.1,2170.1 2471.9,2196.6 2474.7,2199.3C2481.1,2205.5 2483.5,2211.1 2482.6,2217.4C2480.9,2228.2 2470.4,2235.3 2459.6,2232.8ZM1346.4,1761.9C1342.1,1760.7 1334.6,1753.8 1330.4,1747.3C1323.0,1735.7 1308.3,1718.2 1289.6,1698.9C1282.4,1691.4 1271.3,1679.5 1265.0,1672.5C1258.7,1665.4 1250.3,1656.3 1246.5,1652.1C1242.6,1647.9 1235.9,1639.6 1231.5,1633.6C1224.2,1623.5 1223.6,1622.2 1223.2,1617.0C1222.4,1605.5 1230.3,1597.0 1241.8,1597.0C1249.7,1597.0 1254.5,1600.2 1261.6,1610.3C1264.9,1615.1 1273.9,1625.8 1281.6,1634.1C1289.2,1642.3 1297.3,1651.2 1299.5,1653.8C1301.7,1656.3 1309.8,1665.0 1317.5,1673.0C1325.2,1681.0 1334.3,1690.9 1337.7,1695.0C1353.5,1714.0 1368.9,1734.2 1369.9,1737.1C1373.4,1747.3 1367.4,1759.1 1357.2,1762.0C1352.9,1763.2 1350.7,1763.2 1346.4,1761.9ZM1416.0,1687.4C1409.1,1684.4 1404.8,1678.8 1403.5,1671.3C1402.9,1667.7 1401.2,1665.3 1392.7,1656.2C1376.6,1639.0 1367.2,1627.8 1345.7,1600.9C1339.4,1592.9 1325.5,1576.8 1317.9,1568.6C1310.5,1560.5 1304.3,1552.5 1301.9,1547.9C1299.8,1543.6 1299.3,1534.9 1301.1,1530.3C1302.4,1526.8 1306.6,1522.3 1310.5,1520.3C1320.6,1515.0 1337.8,1523.2 1340.9,1534.8C1341.5,1536.9 1343.0,1539.5 1344.1,1540.6C1345.3,1541.6 1349.7,1546.8 1354.0,1552.0C1358.2,1557.2 1362.5,1562.2 1363.5,1563.0C1365.2,1564.4 1383.4,1586.9 1391.2,1597.2C1393.1,1599.8 1397.9,1605.4 1401.8,1609.7C1432.5,1643.3 1437.7,1649.9 1441.1,1659.5C1444.3,1668.5 1443.1,1677.9 1438.2,1683.3C1433.4,1688.6 1423.2,1690.5 1416.0,1687.4Z" fill="currentColor" stroke="currentColor" stroke-width="14" stroke-linejoin="round"/><circle cx="2080.3" cy="1551.6" r="56.5" fill="none" stroke="currentColor" stroke-width="50"/></svg><span class="name" data-bind="studioName">Si·Sa Ceramics</span></span>
+    <span class="foot-links"><a data-bind-href="instagramUrl" href="#" target="_blank" rel="noopener">instagram</a><a data-bind-href="emailUrl" href="#">email</a><span>© <span id="yr"></span></span></span>
+  </div>
+</footer>
+
+<script>
+const IMAGES = {
+  vase7c: "photos/vase7c.jpg",
+  vase7b: "photos/vase7b.jpg",
+  vase7a: "photos/vase7a.jpg",
+  vase6b: "photos/vase6b.jpg",
+  vase6a: "photos/vase6a.jpg",
+  vase5b: "photos/vase5b.jpg",
+  vase5a: "photos/vase5a.jpg",
+  vase4b: "photos/vase4b.jpg",
+  vase4a: "photos/vase4a.jpg",
+  vase3a: "photos/vase3a.jpg",
+  bowlsCard: "photos/bowlsCard.jpg",
+  cupFront: "photos/cupFront.jpg",
+  cupFoot: "photos/cupFoot.jpg",
+  plateSide: "photos/plateSide.jpg",
+  plateTop: "photos/plateTop.jpg",
+  bowl3top: "photos/bowl3top.jpg",
+  bowl3side: "photos/bowl3side.jpg",
+  bowl3foot: "photos/bowl3foot.jpg",
+  sbowl1angle: "photos/sbowl1angle.jpg",
+  bowl6front: "photos/bowl6front.jpg",
+  bowl6angle: "photos/bowl6angle.jpg",
+  bowl6drips: "photos/bowl6drips.jpg",
+  bowl6inside: "photos/bowl6inside.jpg",
+  cup2front: "photos/cup2front.jpg",
+  cup2close: "photos/cup2close.jpg",
+  cup3side: "photos/cup3side.jpg",
+  cup3angle: "photos/cup3angle.jpg",
+  cup3foot: "photos/cup3foot.jpg",
+  cup4front: "photos/cup4front.jpg",
+  cup4angle: "photos/cup4angle.jpg",
+  cup4side: "photos/cup4side.jpg",
+  scup2side: "photos/scup2side.jpg",
+  scup2angle: "photos/scup2angle.jpg",
+  cup1side: "photos/cup1side.jpg",
+  cup1angle: "photos/cup1angle.jpg",
+  cup1handle: "photos/cup1handle.jpg",
+  cup1foot: "photos/cup1foot.jpg",
+  bowl6angle: "photos/bowl6angle.jpg",
+  bowl6top: "photos/bowl6top.jpg",
+  bowl6under: "photos/bowl6under.jpg",
+  bowl6foot: "photos/bowl6foot.jpg",
+  bowl5front: "photos/bowl5front.jpg",
+  bowl5angle: "photos/bowl5angle.jpg",
+  bowl5top: "photos/bowl5top.jpg",
+  bowl5rim: "photos/bowl5rim.jpg",
+  bowl5foot: "photos/bowl5foot.jpg",
+  bowl4leaf: "photos/bowl4leaf.jpg",
+  bowl4tilt: "photos/bowl4tilt.jpg",
+  bowl4top: "photos/bowl4top.jpg",
+  bowl4detail: "photos/bowl4detail.jpg",
+  bowl4foot: "photos/bowl4foot.jpg",
+  plateUnder: "photos/plateUnder.jpg",
+  blueTop: "photos/blueTop.jpg",
+  blueUnder: "photos/blueUnder.jpg",
+  cupLine: "photos/cupLine.jpg",
+  kitty: "photos/kitty.jpg",
+  purpleFront: "photos/purpleFront.jpg",
+  purpleFoot: "photos/purpleFoot.jpg",
+  ramen1: "photos/ramen1.jpg",
+  ramen2: "photos/ramen2.jpg",
+  vase1: "photos/vase1.jpg",
+  vase2: "photos/vase2.jpg",
+  vase3: "photos/vase3.jpg",
+  tulipVase: "photos/tulipVase.jpg",
+  matcha1: "photos/matcha1.jpg",
+  matcha3: "photos/matcha3.jpg",
+  slip: "photos/slip.jpg",
+  teal1: "photos/teal1.jpg",
+  teal2: "photos/teal2.jpg",
+  tealbowl1: "photos/tealbowl1.jpg",
+  tealbowl2: "photos/tealbowl2.jpg",
+  tealin1: "photos/tealin1.jpg",
+  tealin2: "photos/tealin2.jpg",
+  garden2: "photos/garden2.jpg",
+  gardenFoot: "photos/gardenFoot.jpg",
+  gardenGlaze: "photos/gardenGlaze.jpg",
+  cuppies1: "photos/cuppies1.jpg",
+  cuppies3: "photos/cuppies3.jpg",
+  roundGroup: "photos/roundGroup.jpg",
+  roundDetail: "photos/roundDetail.jpg",
+  vase1a: "photos/vase1a.jpg",
+  vase1b: "photos/vase1b.jpg",
+  vase1c: "photos/vase1c.jpg",
+  vase2a: "photos/vase2a.jpg",
+  vase2b: "photos/vase2b.jpg",
+  vase2c: "photos/vase2c.jpg",
+};
+</script>
+<script>
+/* =========================================================
+   EDIT YOUR SHOP HERE
+   - stripeLink: paste the Payment Link from your Stripe dashboard
+     (looks like https://buy.stripe.com/...). Leave "" and the button
+     will say “Order on Instagram” instead.
+   - soldOut: true shows “Sold out” in the grid and on the piece page.
+   - category: "wild", "round", "slip", "japan" or "other".
+   - each category's "cover" is the photo shown for it on the Collections overview
+     (give two, like ["a", "b"], and the second appears on hover).
+   - gallery: true shows a piece in the Gallery (no price or buy button)
+     instead of the shop.
+   - images: the first photo is the main one; the rest become thumbnails.
+   ========================================================= */
+const SHOP = {
+  studioName: "Si·Sa Ceramics",
+  instagramHandle: "@si.sa.ceramics",
+  email: "silvia_n_pencheva@outlook.com",
+  categories: [
+    { id: "flood", cover: "garden2", key: "wild",  title: "flood", intro: "works from wild, Dutch clays" },
+    { id: "tide", cover: ["roundGroup", "roundDetail"], key: "round", title: "tide", intro: "works from stoneware with a wild clay slip" },
+    { id: "ebb", cover: "plateSide", key: "tide", title: "ebb", intro: "works from stoneware and earthenware" },
+    { id: "made-in-japan", cover: "ramen1", key: "japan", title: "Made in Japan", intro: "Pieces made in Japan." },
+    { id: "other", cover: "plateSide",     key: "other", title: "Other",          intro: "Everything else from the studio." }
+  ],
+  // gallery wall: photos in this order; "big: true" makes a photo take a 2x2 spot.
+  // photos of gallery pieces not listed here are added at the end.
+  // photos left out of the gallery wall (these sit on the About page instead)
+  galleryHidden: ["ramen1", "cuppies1", "tealbowl2", "vase3a", "kitty", "cupLine", "matcha3", "bowlsCard"],
+  galleryLayout: [
+    { img: "kitty" }, { img: "purpleFront" },
+    { img: "cupFront" }, { img: "slip" }, { img: "vase1" },
+    { img: "vase3a", big: "right" }, { img: "bowlsCard" },
+    { img: "matcha1" }, { img: "cupLine" }, { img: "purpleFoot" },
+    { img: "vase3" }, { img: "ramen2" }, { img: "cupFoot" },
+    { img: "cuppies3" }, { img: "matcha3" }, { img: "vase2" }
+  ],
+  // the All page: this piece gets the large 2x2 spot when the wall needs one to end in full rows
+  allFeatured: ["small-vase-01"],
+  // the All page's order, balanced so dark-backdrop photos and the vases are spread out.
+  // pieces for sale that are not listed here are added at the end.
+  allOrder: [
+    "small-vase-05", "small-cup-01", "bowl-03", "small-vase-03", "cup-02", "small-plate-01",
+    "small-vase-01", "bowl-05", "bowl-02", "cup-03", "small-vase-04", "bowl-04",
+    "small-vase-02", "cup-01", "Teal bowl on red clay", "vase-01", "bowl-06", "bowl-01",
+    "small-bowl-01", "small-vase-06", "cup-04", "plates-01", "small-cup-02"
+  ],
+  galleryIntro: "A selection of work that isn’t in the shop.",
+  careNote: "food safe · dishwasher and microwave safe · hand washing recommended",   // shown on every piece; a piece can override with its own careNote
+  shippingNote: "ships within 3 days, to the Netherlands and the EU",
+  // small print under the buy button on every piece for sale
+  handmadeNote: "handmade, size and colour may vary slightly",
+  shippingCost: "shipping costs are added to your order",   // back to "calculated at checkout" once Stripe is live
+  paymentNote: "secure payment through Stripe, with a receipt by email",   // only shown when the piece has a Stripe link
+  returnsNote: "returns within 14 days of delivery",
+  returnShipNote: "return shipping paid by the buyer",
+  products: [
+    {
+      id: "small-vase-01",
+      name: "small vase 01",
+      category: "round",
+      label: "small vase 01",
+      details: "stoneware · filtered, Dutch wild clay slip · transparent glaze",
+      description: "A small stoneware vase inspired by the beautiful shapes of Korean moon jars. Finished with a necklace of wild clay slip and a transparent glaze.",
+      price: "€ 40",
+      stripeLink: "",
+      soldOut: false,
+      images: ["vase2a", "vase2b", "vase2c"]
+    },
+    {
+      id: "small-vase-02",
+      name: "small vase 02",
+      category: "round",
+      label: "small vase 02",
+      details: "stoneware · filtered, Dutch wild clay slip · transparent glaze inside",
+      description: "A small stoneware vase inspired by the beautiful shapes of Korean moon jars. Finished with a swirl of wild clay slip on the outside and a transparent glaze on the inside.",
+      price: "€ 30",
+      stripeLink: "",
+      soldOut: false,
+      images: ["vase7a", "vase7b", "vase7c"]
+    },
+    {
+      id: "small-vase-03",
+      name: "small vase 03",
+      category: "round",
+      label: "small vase 03",
+      details: "stoneware · filtered, Dutch wild clay slip · transparent glaze",
+      description: "A small stoneware vase inspired by the beautiful shapes of Korean moon jars. Finished with a cratered coat of wild clay slip and a transparent glaze.",
+      price: "€ 30",
+      stripeLink: "",
+      soldOut: false,
+      images: ["vase4a", "vase4b"]
+    },
+    {
+      id: "small-vase-04",
+      name: "small vase 04",
+      category: "round",
+      label: "small vase 04",
+      details: "stoneware · filtered, Dutch wild clay slip · celadon glaze",
+      description: "A small stoneware vase inspired by the beautiful shapes of Korean moon jars. Finished with a coat of wild clay slip that thins toward the foot, and a celadon glaze.",
+      price: "€ 30",
+      stripeLink: "",
+      soldOut: false,
+      images: ["vase6a", "vase6b"]
+    },
+    {
+      id: "small-vase-05",
+      name: "small vase 05",
+      category: "round",
+      label: "small vase 05",
+      details: "stoneware · filtered, Dutch wild clay slip · celadon glaze",
+      description: "A small stoneware vase inspired by the beautiful shapes of Korean moon jars. Finished with a band of wild clay slip running down from the rim and a celadon glaze.",
+      price: "€ 25",
+      stripeLink: "",
+      soldOut: false,
+      images: ["vase1a", "vase1c", "vase1b"]
+    },
+    {
+      id: "small-vase-06",
+      name: "small vase 06",
+      category: "round",
+      label: "small vase 06",
+      details: "stoneware · filtered, Dutch wild clay slip · celadon glaze",
+      description: "A low and wide stoneware vase. Finished with a band of wild clay slip and a celadon glaze.",
+      price: "€ 25",
+      stripeLink: "",
+      soldOut: false,
+      images: ["vase5a", "vase5b"]
+    },
+    {
+      name: "Marbled vase",
+      category: "other",
+      gallery: true,
+      details: "Stoneware, marbled dark and cream",
+      description: "A wide, rounded vase covered in loose, sweeping strokes of dark brown and cream, so the surface looks marbled all the way round.",
+      price: "€ 00",
+      stripeLink: "",
+      soldOut: false,
+      images: ["vase3a"]
+    },
+    {
+      name: "Speckled celadon bowl",
+      category: "other",
+      gallery: true,
+      details: "Stoneware, celadon glaze",
+      description: "A deep, rounded bowl with a soft green glaze over iron-speckled clay. Good for noodles, cereal or salad.",
+      price: "€ 00",
+      stripeLink: "",
+      soldOut: false,
+      images: ["bowlsCard"]
+    },
+    {
+      name: "Black and blue cup",
+      category: "other",
+      gallery: true,
+      details: "Stoneware, glossy black glaze with a blue rim",
+      description: "A sturdy handleless cup with a glossy black body and a pale blue glaze that breaks over the rim. Nice for tea, coffee or a small pour of something.",
+      price: "€ 00",
+      stripeLink: "",
+      soldOut: false,
+      images: ["cupFront", "cupFoot"]
+    },
+    {
+      id: "vase-01",
+      name: "vase 01",
+      category: "tide",
+      label: "vase 01",
+      details: "stoneware · pink slip · transparent glaze",
+      description: "A tall stoneware vase that flares gently toward the rim. Finished with a single stripe of pink slip and a transparent glaze. Tulips not included.",
+      price: "€ 25",
+      stripeLink: "",
+      soldOut: false,
+      images: ["tulipVase"]
+    },
+    {
+      id: "small-plate-01",
+      name: "small plate 01",
+      category: "tide",
+      label: "small plate 01",
+      details: "stoneware · pink and brown glaze",
+      description: "A small stoneware plate for cake, toast or a side. Finished with two glazes, a speckled pale pink and a warm sandy brown, with the throwing rings left visible.",
+      price: "€ 18",
+      stripeLink: "",
+      soldOut: false,
+      images: ["plateSide", "plateTop", "plateUnder"]
+    },
+    {
+      id: "plates-01",
+      name: "plates 01 (set of 2)",
+      category: "tide",
+      label: "plates 01 (set of 2)",
+      details: "coarse stoneware · speckled blue glaze",
+      description: "A set of two coarse stoneware plates for everyday meals. Finished with a speckled blue glaze. On the underside, the throwing rings and specks of glaze remain visible.",
+      price: "€ 32",
+      stripeLink: "",
+      soldOut: false,
+      images: ["blueTop", "blueUnder"]
+    },
+    {
+      id: "bowl-03",
+      name: "bowl 03",
+      category: "tide",
+      label: "bowl 03",
+      details: "stoneware · aubergine and grey glaze",
+      description: "A wide stoneware bowl for soup, salad or anything else. Finished with an aubergine glaze on the inside that drips slightly down the outside, over a layer of grey glaze.",
+      price: "€ 22",
+      stripeLink: "",
+      soldOut: false,
+      images: ["bowl3top", "bowl3side", "bowl3foot"]
+    },
+    {
+      id: "bowl-04",
+      name: "bowl 04",
+      category: "tide",
+      label: "bowl 04",
+      details: "coarse stoneware · celadon glaze",
+      description: "A deep, round stoneware bowl for soup, curry or a morning yoghurt. Finished with a celadon glaze that keeps the coarseness of the clay visible.",
+      price: "€ 22",
+      stripeLink: "",
+      soldOut: false,
+      images: ["bowl4leaf", "bowl4tilt", "bowl4top", "bowl4detail", "bowl4foot"]
+    },
+    {
+      id: "bowl-05",
+      name: "bowl 05",
+      category: "tide",
+      label: "bowl 05",
+      details: "earthenware clay · teal glaze",
+      careNote: "food safe · hand wash only · not microwave safe · please stop using if the glaze chips or cracks",
+      description: "A bowl for nuts, desserts or side dishes. Finished with a glossy teal glaze on the inside, with the smooth red clay left bare on the outside.",
+      price: "€ 18",
+      stripeLink: "",
+      soldOut: false,
+      images: ["bowl5angle", "bowl5rim", "bowl5front", "bowl5top", "bowl5foot"]
+    },
+    {
+      id: "small-bowl-01",
+      name: "small bowl 01",
+      category: "tide",
+      label: "small bowl 01",
+      details: "earthenware · green-blue glaze",
+      careNote: "food safe · hand wash only · not microwave safe · please stop using if the glaze chips or cracks",
+      description: "A small, wide, open bowl for sides, nuts or dips. Finished with a speckled green-blue glaze that settles into the throwing rings.",
+      price: "€ 18",
+      stripeLink: "",
+      soldOut: false,
+      images: ["sbowl1angle", "bowl6top", "bowl6under", "bowl6foot"]
+    },
+    {
+      id: "cup-01",
+      name: "cup 01",
+      category: "tide",
+      label: "cup 01",
+      details: "earthenware · amber and green glazes",
+      careNote: "food safe · hand wash only · not microwave safe · please stop using if the glaze chips or cracks",
+      description: "A cup for coffee or tea, with a twisted handle. Finished in a glossy amber glaze on the inside, rim and handle, with a glossy green glaze wrapping the rest of the outside.",
+      price: "€ 16",
+      stripeLink: "",
+      soldOut: false,
+      images: ["cup1angle", "cup1handle", "cup1side", "cup1foot"]
+    },
+    {
+      id: "small-cup-02",
+      name: "small cup 02",
+      category: "tide",
+      label: "small cup 02",
+      details: "stoneware · ash glaze",
+      description: "A small cup for espresso or tea, with a soft, flared shape and a little handle. Finished with an ash glaze that comes out a pale, speckled lilac.",
+      price: "€ 12",
+      stripeLink: "",
+      soldOut: false,
+      images: ["scup2side", "scup2angle"]
+    },
+    {
+      id: "cup-02",
+      name: "cup 02",
+      category: "tide",
+      label: "cup 02",
+      details: "stoneware · ash glaze",
+      description: "A cup for coffee or tea, with a rounded handle. Finished with an ash glaze that comes out a pale, speckled lilac, running down in soft drips that stop just above the bare clay foot.",
+      price: "€ 15",
+      stripeLink: "",
+      soldOut: false,
+      images: ["cup2front", "cup2close"]
+    },
+    {
+      id: "cup-03",
+      name: "cup 03",
+      category: "tide",
+      label: "cup 03",
+      details: "stoneware · ash glaze",
+      description: "A handleless cup for coffee or tea. Finished with an ash glaze that comes out a pale, speckled lilac, gathering into little drops at the foot.",
+      price: "€ 15",
+      stripeLink: "",
+      soldOut: false,
+      images: ["cup3side", "cup3angle", "cup3foot"]
+    },
+    {
+      id: "cup-04",
+      name: "cup 04",
+      category: "tide",
+      label: "cup 04",
+      details: "stoneware · ash glaze",
+      description: "A handleless cup for coffee or tea. Finished with an ash glaze that comes out a pale, speckled lilac, stopping just above the bare clay foot.",
+      price: "€ 15",
+      stripeLink: "",
+      soldOut: false,
+      images: ["cup4front", "cup4angle", "cup4side"]
+    },
+    {
+      id: "bowl-06",
+      name: "bowl 06",
+      category: "tide",
+      label: "bowl 06",
+      details: "stoneware · ash glaze",
+      description: "A wide, flared bowl for noodles, salads or soup. Finished with an ash glaze that comes out a pale, speckled lilac, gathering into soft drops just above the bare foot.",
+      price: "€ 22",
+      stripeLink: "",
+      soldOut: false,
+      images: ["bowl6front", "bowl6angle", "bowl6drips", "bowl6inside"]
+    },
+    {
+      name: "Black cup with blue brushstrokes",
+      category: "other",
+      gallery: true,
+      details: "Stoneware, satin black glaze with blue",
+      description: "A tall handleless cup in a soft satin black, with sweeping strokes of deep blue across the side and near the foot. The raw clay shows at the base.",
+      price: "€ 00",
+      stripeLink: "",
+      soldOut: false,
+      images: ["cupLine"]
+    },
+    {
+      name: "Cat plate",
+      category: "other",
+      gallery: true,
+      details: "Stoneware, grey-green glaze with scratched-in details",
+      description: "A flat-rimmed plate with two cats curling around the center, painted in a speckled grey-green glaze over pale clay, with whiskers and eyes scratched into the surface.",
+      price: "€ 00",
+      stripeLink: "",
+      soldOut: false,
+      images: ["kitty"]
+    },
+    {
+      name: "Lilac cup",
+      category: "other",
+      gallery: true,
+      details: "Stoneware, glossy lilac glaze",
+      description: "A handleless cup with softly dented sides, glazed in a glossy lilac that breaks into pale violet and white streaks. The foot is left as bare clay.",
+      price: "€ 00",
+      stripeLink: "",
+      soldOut: false,
+      images: ["purpleFront", "purpleFoot"]
+    },
+    {
+      name: "Pair of ramen bowls",
+      category: "japan",
+      gallery: true,
+      details: "Stoneware, pale grey glaze with brushed blue",
+      description: "Two deep bowls in a soft pale grey glaze, with loose brushed bands of blue that wind down into a spiral at the bottom. Made for ramen and noodle soups.",
+      price: "€ 00",
+      stripeLink: "",
+      soldOut: false,
+      images: ["ramen1", "ramen2"]
+    },
+    {
+      name: "Black vase",
+      category: "other",
+      gallery: true,
+      details: "Stoneware, satin black glaze",
+      description: "A tall, softly tapered vase in satin black, with throwing lines circling its belly and a pale stripe running down from a pinched rim. Inside the rim, the glaze breaks into blue and bronze.",
+      price: "€ 00",
+      stripeLink: "",
+      soldOut: false,
+      images: ["vase1", "vase2", "vase3"]
+    },
+    {
+      name: "Matcha bowl",
+      category: "japan",
+      gallery: true,
+      details: "Stoneware, creamy white crackle glaze",
+      description: "A tea bowl for whisking matcha, in a creamy white glaze with a fine crackle and soft blushes of pink and grey, set on a dark clay foot.",
+      price: "€ 00",
+      stripeLink: "",
+      soldOut: false,
+      images: ["matcha1", "matcha3"]
+    },
+    {
+      name: "Bowl with black slip",
+      category: "other",
+      gallery: true,
+      details: "Stoneware, black slip on pale clay",
+      description: "A rounded bowl in pale clay with a broad band of black slip around the outside. Inside, the glossy black breaks into speckled grey where the glaze runs thin.",
+      price: "€ 00",
+      stripeLink: "",
+      soldOut: false,
+      images: ["slip"]
+    },
+    {
+      id: "small-cup-01",
+      name: "small cup 01",
+      category: "wild",
+      label: "small cup 01",
+      details: "unfiltered, Dutch wild clay · teal glaze",
+      careNote: "food safe · hand wash only · not microwave safe · please stop using if the glaze chips or cracks",
+      description: "A small cup for espresso or sake. Made from wild clay dug in the Netherlands and left unfiltered, so every speck and pebble stays in. The teal glaze stops partway down, exposing the rich texture of the soil the piece was made from.",
+      price: "€ 30",
+      stripeLink: "",
+      soldOut: false,
+      images: ["teal1", "teal2"]
+    },
+    {
+      name: "Teal bowl on red clay",
+      category: "other",
+      gallery: true,
+      details: "Red stoneware, glossy teal glaze",
+      description: "A small footed bowl in speckled red clay, glazed inside and over the top half in a deep glossy teal. The bare lower half shows the throwing rings, with a mark scratched into the foot.",
+      price: "€ 00",
+      stripeLink: "",
+      soldOut: false,
+      images: ["tealbowl1", "tealbowl2"]
+    },
+    {
+      id: "bowl-01",
+      name: "bowl 01",
+      category: "wild",
+      label: "bowl 01",
+      details: "unfiltered, Dutch wild clay · teal glaze",
+      careNote: "food safe · hand wash only · not microwave safe · please stop using if the glaze chips or cracks",
+      description: "A bowl for soup, cereal, or anything else. Made from wild clay dug in the Netherlands and left unfiltered, so every speck and pebble stays in. The outside is left unglazed, exposing the rich texture of the soil the piece was made from.",
+      price: "€ 40",
+      stripeLink: "",
+      soldOut: false,
+      images: ["tealin1", "tealin2"]
+    },
+    {
+      id: "bowl-02",
+      name: "bowl 02",
+      category: "wild",
+      label: "bowl 02",
+      details: "filtered, Dutch wild clay mixed with stoneware · blue glaze",
+      careNote: "food safe · hand wash only · not microwave safe · please stop using if the glaze chips or cracks",
+      description: "A bowl for soup, cereal, or anything else. A mix of wild clay dug in the Netherlands and stoneware. Finished with a deep blue glaze that runs down the outside.",
+      price: "€ 40",
+      stripeLink: "",
+      soldOut: false,
+      images: ["garden2", "gardenFoot", "gardenGlaze"]
+    },
+    {
+      name: "Pair of blue cups",
+      category: "japan",
+      gallery: true,
+      details: "Stoneware, blue glaze breaking to amber",
+      description: "Two small cups with loop handles, one straight-sided and one gently flared, in a soft blue glaze that breaks to warm amber at the rims and around the foot.",
+      price: "€ 00",
+      stripeLink: "",
+      soldOut: false,
+      images: ["cuppies1", "cuppies3"]
+    }
+  ]
+};
+
+(function(){
+  const handle = SHOP.instagramHandle.replace(/^@/, "");
+  const vals = {
+    studioName: SHOP.studioName, instagramHandle: "@" + handle, email: SHOP.email,
+    shippingNote: SHOP.shippingNote,
+    instagramUrl: "https://www.instagram.com/" + handle + "/", emailUrl: "mailto:" + SHOP.email
+  };
+  document.querySelectorAll("[data-bind]").forEach(el => { if (vals[el.dataset.bind]) el.textContent = vals[el.dataset.bind]; });
+  document.querySelectorAll("[data-bind-href]").forEach(el => { if (vals[el.dataset.bindHref]) el.href = vals[el.dataset.bindHref]; });
+  document.title = SHOP.studioName;
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const catById = Object.fromEntries(SHOP.categories.map(c => [c.id, c]));
+  // each piece gets its own link; if its name matches a category or section, “-piece” keeps the links apart
+  SHOP.products.forEach(p => {
+    p.slug = p.id || slug(p.name);
+    if (catById[p.slug] || ["about", "gallery", "shop"].includes(p.slug)) p.slug += "-piece";
+    p.srcs = (p.images || []).map(k => IMAGES[k] || k);
+  });
+  const catByKey = Object.fromEntries(SHOP.categories.map(c => [c.key, c]));
+  { const seen = {}; SHOP.products.forEach(p => { if (seen[p.slug]) p.slug += "-" + (++seen[p.slug]); else seen[p.slug] = 1; }); }   // same names stay on different addresses
+  const bySlug = Object.fromEntries(SHOP.products.map(p => [p.slug, p]));
+  const priceText = p => p.soldOut ? "Sold out" : p.price;
+  const forSale = SHOP.products.filter(p => !p.gallery), inGallery = SHOP.products.filter(p => p.gallery);
+
+  // band: logo [categories] | About   (past work lives on the About page)
+  const nav = document.getElementById("band-nav");
+  const link = (href, text, cls) => { const a = document.createElement("a"); a.href = href; a.textContent = text; if (cls) a.className = cls; nav.appendChild(a); return a; };
+  const sep = () => { const s = document.createElement("span"); s.className = "sep"; s.setAttribute("aria-hidden", "true"); nav.appendChild(s); };
+  // the signature as a logo at the start of the menu (goes to the home page)
+  const home = document.createElement("a"); home.href = "#"; home.className = "logo"; home.setAttribute("aria-label", SHOP.studioName + ", home");
+  home.innerHTML = '<svg class="sig" viewBox="956 1439 1556 824" aria-hidden="true" focusable="false"><path d="M2459.6,2232.8C2454.7,2231.8 2453.9,2231.1 2430.9,2210.9C2400.4,2184.0 2202.5,2009.3 2179.4,1989.0C2172.9,1983.2 2113.7,1931.0 2048.0,1873.0C1982.3,1815.1 1922.9,1762.6 1916.0,1756.5C1874.0,1719.0 1775.9,1633.0 1775.3,1633.0C1774.8,1633.0 1771.1,1638.7 1767.0,1645.6C1762.9,1652.5 1756.8,1662.2 1753.5,1667.1C1750.2,1672.1 1745.7,1678.9 1743.6,1682.3C1720.8,1718.5 1711.5,1732.2 1705.1,1739.3C1701.8,1742.9 1696.8,1749.3 1694.0,1753.4C1691.2,1757.6 1684.0,1767.5 1678.0,1775.4C1672.0,1783.4 1664.0,1794.5 1660.4,1800.2C1656.7,1805.9 1652.0,1812.5 1650.0,1815.0C1648.0,1817.5 1642.8,1824.5 1638.4,1830.5C1634.1,1836.5 1627.8,1844.9 1624.4,1849.0C1621.1,1853.1 1612.2,1864.8 1604.7,1875.0C1597.1,1885.2 1588.2,1897.1 1584.7,1901.4C1581.3,1905.8 1575.7,1913.4 1572.2,1918.4C1568.7,1923.4 1563.0,1930.9 1559.5,1935.0C1549.5,1946.7 1533.3,1966.2 1519.2,1983.6C1515.7,1987.8 1510.6,1993.9 1508.0,1996.9C1482.8,2025.8 1472.3,2037.6 1465.2,2044.9C1456.9,2053.3 1444.0,2068.8 1428.0,2089.4C1423.3,2095.5 1414.5,2105.6 1408.5,2112.0C1392.1,2129.3 1379.3,2143.6 1371.5,2153.6C1367.7,2158.5 1360.7,2166.6 1356.0,2171.5C1345.2,2182.9 1341.1,2188.1 1338.0,2194.3C1334.2,2201.8 1329.3,2205.3 1322.0,2205.8C1317.0,2206.2 1315.4,2205.8 1311.6,2203.6C1309.2,2202.2 1306.2,2199.5 1305.0,2197.6C1302.2,2193.0 1301.4,2185.3 1303.1,2179.3C1304.7,2173.5 1313.6,2161.5 1327.1,2147.0C1332.5,2141.2 1340.2,2132.4 1344.2,2127.3C1352.9,2116.3 1369.0,2098.2 1381.2,2085.6C1386.1,2080.6 1393.8,2071.8 1398.3,2066.0C1415.3,2044.1 1427.8,2029.1 1438.0,2018.4C1454.0,2001.6 1472.0,1981.2 1486.5,1963.5C1489.8,1959.5 1497.5,1950.2 1503.5,1943.0C1509.5,1935.7 1517.0,1926.8 1520.0,1923.0C1523.1,1919.3 1528.1,1913.4 1531.1,1909.9C1534.2,1906.4 1539.0,1900.0 1541.9,1895.8C1544.7,1891.5 1549.1,1885.5 1551.6,1882.5C1554.1,1879.4 1560.4,1871.0 1565.7,1863.7C1575.9,1849.9 1589.8,1831.6 1595.9,1824.1C1597.9,1821.7 1603.5,1814.2 1608.5,1807.4C1613.5,1800.7 1619.4,1792.5 1621.8,1789.3C1624.2,1786.1 1628.9,1779.2 1632.4,1774.0C1635.8,1768.8 1642.5,1759.5 1647.2,1753.4C1651.8,1747.4 1659.0,1737.7 1663.0,1731.9C1667.0,1726.2 1672.7,1718.8 1675.7,1715.5C1678.7,1712.3 1683.0,1706.6 1685.4,1703.0C1693.0,1691.6 1707.6,1668.7 1710.5,1663.5C1712.0,1660.8 1715.6,1655.3 1718.5,1651.5C1721.4,1647.7 1725.8,1640.8 1728.4,1636.2C1731.0,1631.6 1736.1,1623.3 1739.7,1617.7C1744.0,1611.0 1745.9,1607.2 1745.4,1606.3C1744.3,1604.8 1715.1,1579.0 1714.4,1579.0C1714.2,1579.0 1677.7,1611.5 1633.3,1651.2C1588.9,1691.0 1546.5,1728.9 1539.0,1735.6C1531.6,1742.2 1512.0,1759.8 1495.5,1774.6C1478.9,1789.4 1436.0,1827.9 1400.0,1860.1C1310.5,1940.2 1239.4,2003.8 1222.0,2019.4C1101.8,2127.1 1018.3,2201.5 1015.5,2203.4C998.9,2214.7 979.3,2195.5 989.6,2178.1C990.6,2176.3 996.7,2170.3 1003.0,2164.6C1009.3,2158.9 1030.1,2140.4 1049.1,2123.4C1068.1,2106.4 1109.0,2069.8 1140.1,2041.9C1193.7,1993.9 1264.3,1930.7 1388.0,1820.0C1418.5,1792.7 1463.3,1752.6 1487.5,1730.9C1511.7,1709.3 1552.9,1672.4 1579.0,1649.0C1605.1,1625.6 1633.0,1600.6 1641.0,1593.5C1649.0,1586.3 1668.3,1569.0 1683.8,1555.0C1699.4,1541.0 1714.2,1527.8 1716.7,1525.8C1728.2,1516.7 1742.2,1519.6 1747.5,1532.2C1749.7,1537.7 1749.4,1542.1 1746.1,1548.3L1743.2,1553.8L1752.8,1562.1C1768.5,1575.8 1766.1,1575.2 1771.8,1566.8C1774.5,1562.8 1778.9,1555.2 1781.5,1550.1C1784.1,1544.9 1789.7,1535.4 1793.9,1529.1C1802.0,1517.1 1811.3,1500.6 1817.3,1487.9C1824.7,1472.2 1836.9,1465.6 1848.6,1470.9C1859.9,1476.0 1862.5,1490.8 1854.0,1501.5C1852.4,1503.5 1847.6,1511.7 1843.4,1519.8C1839.2,1527.8 1831.6,1540.7 1826.6,1548.4C1821.5,1556.2 1815.9,1565.5 1814.3,1569.1C1812.6,1572.8 1808.5,1579.7 1805.3,1584.6C1797.9,1595.5 1795.6,1600.0 1796.7,1600.9C1797.8,1601.9 1837.5,1636.8 1848.0,1646.0C1852.7,1650.2 1866.2,1662.1 1878.0,1672.5C1926.2,1715.0 2325.3,2067.1 2336.0,2076.6C2342.3,2082.2 2374.9,2111.0 2408.5,2140.5C2442.1,2170.1 2471.9,2196.6 2474.7,2199.3C2481.1,2205.5 2483.5,2211.1 2482.6,2217.4C2480.9,2228.2 2470.4,2235.3 2459.6,2232.8ZM1346.4,1761.9C1342.1,1760.7 1334.6,1753.8 1330.4,1747.3C1323.0,1735.7 1308.3,1718.2 1289.6,1698.9C1282.4,1691.4 1271.3,1679.5 1265.0,1672.5C1258.7,1665.4 1250.3,1656.3 1246.5,1652.1C1242.6,1647.9 1235.9,1639.6 1231.5,1633.6C1224.2,1623.5 1223.6,1622.2 1223.2,1617.0C1222.4,1605.5 1230.3,1597.0 1241.8,1597.0C1249.7,1597.0 1254.5,1600.2 1261.6,1610.3C1264.9,1615.1 1273.9,1625.8 1281.6,1634.1C1289.2,1642.3 1297.3,1651.2 1299.5,1653.8C1301.7,1656.3 1309.8,1665.0 1317.5,1673.0C1325.2,1681.0 1334.3,1690.9 1337.7,1695.0C1353.5,1714.0 1368.9,1734.2 1369.9,1737.1C1373.4,1747.3 1367.4,1759.1 1357.2,1762.0C1352.9,1763.2 1350.7,1763.2 1346.4,1761.9ZM1416.0,1687.4C1409.1,1684.4 1404.8,1678.8 1403.5,1671.3C1402.9,1667.7 1401.2,1665.3 1392.7,1656.2C1376.6,1639.0 1367.2,1627.8 1345.7,1600.9C1339.4,1592.9 1325.5,1576.8 1317.9,1568.6C1310.5,1560.5 1304.3,1552.5 1301.9,1547.9C1299.8,1543.6 1299.3,1534.9 1301.1,1530.3C1302.4,1526.8 1306.6,1522.3 1310.5,1520.3C1320.6,1515.0 1337.8,1523.2 1340.9,1534.8C1341.5,1536.9 1343.0,1539.5 1344.1,1540.6C1345.3,1541.6 1349.7,1546.8 1354.0,1552.0C1358.2,1557.2 1362.5,1562.2 1363.5,1563.0C1365.2,1564.4 1383.4,1586.9 1391.2,1597.2C1393.1,1599.8 1397.9,1605.4 1401.8,1609.7C1432.5,1643.3 1437.7,1649.9 1441.1,1659.5C1444.3,1668.5 1443.1,1677.9 1438.2,1683.3C1433.4,1688.6 1423.2,1690.5 1416.0,1687.4Z" fill="currentColor" stroke="currentColor" stroke-width="14" stroke-linejoin="round"/><circle cx="2080.3" cy="1551.6" r="56.5" fill="none" stroke="currentColor" stroke-width="50"/></svg>'; nav.appendChild(home);
+  home.addEventListener("click", e => { e.preventDefault(); history.pushState(null, "", location.pathname + location.search); render(true); });
+  const navLinks = { "": home };   // the logo is the way home, so there is no separate [All]
+  SHOP.categories.forEach(c => { if (forSale.some(p => p.category === c.key)) navLinks[c.id] = link("#" + c.id, "[" + c.title + "]"); });
+  sep(); navLinks.about = link("#about", "about");
+
+  const view = document.getElementById("view"), title = document.getElementById("view-title"),
+        intro = document.getElementById("view-intro"), crumbs = document.getElementById("crumbs");
+
+  function card(p){
+    const a = document.createElement("a");
+    a.className = "card"; a.href = "#" + p.slug;
+    a.innerHTML = '<div class="ph"><img loading="lazy" alt=""></div><h3></h3><p></p>';
+    a.querySelector("img").src = p.srcs[0]; a.querySelector("img").alt = p.name;
+    if (p.srcs.length > 1) {                       // second photo appears on hover
+      const alt = document.createElement("img");
+      alt.className = "alt"; alt.loading = "lazy"; alt.alt = ""; alt.src = p.srcs[1];
+      a.querySelector(".ph").appendChild(alt);
+    }
+    a.querySelector("h3").textContent = p.name;
+    a.querySelector("p").textContent = p.gallery ? p.details : priceText(p);
+    return a;
+  }
+  function grid(list){
+    const g = document.createElement("div"); g.className = "cat-wall";
+    list.forEach(p => {
+      const a = document.createElement("a");
+      a.className = "gtile"; a.href = "#" + p.slug;
+      a.setAttribute("aria-label", p.name + ", " + priceText(p));
+      a.innerHTML = '<span class="ph"><img loading="lazy" alt=""></span><span class="cap" aria-hidden="true"></span>';
+      const img = a.querySelector("img"); img.src = p.srcs[0]; img.alt = p.name;
+      if (p.srcs[1]) {                               // the second photo fades in on hover
+        const alt = document.createElement("img");
+        alt.className = "alt"; alt.loading = "lazy"; alt.alt = ""; alt.src = p.srcs[1];
+        a.querySelector(".ph").appendChild(alt);
+      }
+      a.dataset.cat = (p.label || p.name) + " \u00b7 " + priceText(p);
+      a.querySelector(".cap").textContent = a.dataset.cat;
+      g.appendChild(a);
+    });
+    fadeIn(g); hoverLabel(g);
+    view.replaceChildren(g);
+  }
+  function categoryGrid(){
+    // the "All" view: a wall of every piece for sale, one photo each, in the Gallery style.
+    // Hover shows the [category]; a click opens the piece.
+    const items = [];
+    SHOP.categories.forEach(c => forSale.filter(p => p.category === c.key).forEach(p => items.push({ p, c })));
+    const ord = SHOP.allOrder || [], pos = x => { const i = ord.indexOf(x.p.id || x.p.name); return i < 0 ? 1e6 : i; };
+    items.sort((a, b) => pos(a) - pos(b));
+    const featured = SHOP.allFeatured || [], tiles = [];   // names or ids
+    const g = document.createElement("div"); g.className = "wall gallery-page wall-home";   // same margins as the About wall
+    items.forEach(({ p, c }, i) => {
+      const a = document.createElement("a");
+      a.className = "gtile";
+      a.href = "#" + p.slug; a.setAttribute("aria-label", p.name + ", " + c.title);
+      a.innerHTML = '<img loading="lazy" alt="">';
+      a.firstChild.src = p.srcs[0]; a.firstChild.alt = p.name;
+      if (p.srcs[1]) {                               // the piece's second photo fades in on hover
+        const alt = document.createElement("img");
+        alt.className = "alt"; alt.loading = "lazy"; alt.alt = ""; alt.src = p.srcs[1];
+        a.appendChild(alt);
+      }
+      a.dataset.cat = c.title;   // home: the collection the piece belongs to
+      tiles.push({ el: a, big: featured.includes(p.id) || featured.includes(p.name) });
+    });
+    buildWall(g, tiles);
+    fadeIn(g); hoverLabel(g);
+    view.replaceChildren(g);
+  }
+  // photo walls: square photos packed into full-width blocks of mixed sizes.
+  // items: [{ el, big }]; a block with a large spot puts the first item marked big there.
+  const WALL_MQ = matchMedia("(max-width:720px)");
+  const WALL_SIZE = { A3: 3, D4: 4, B2: 2, C3: 3, E4: 4, F1: 1 };
+  function wallPlan(n){
+    const phone = WALL_MQ.matches, out = [];
+    const cycle = phone ? ["B2", "B2", "F1"] : ["A3", "C3", "B2", "D4r", "C3", "A3r", "E4", "B2", "D4"];
+    let r = n, i = 0;
+    if (n === 1) return ["F1"];
+    const flip = base => { const lastBig = [...out].reverse().find(x => /^(A3|D4)/.test(x)); return lastBig && !lastBig.endsWith("r") ? base + "r" : base; };   // big photo on the other side than the last one
+    while (r > 0) {
+      let p = cycle[i++ % cycle.length], k = WALL_SIZE[p.slice(0, 2)];
+      if (r === 1) p = "F1";                                       // phones: one full-width photo to close the wall
+      else if (r <= 4) {
+        if (r === 2) p = "B2";
+        else if (r === 3) { if (phone) p = "B2"; else if (k !== 3) p = flip("A3"); }
+        else if (phone) p = "B2";                                  // 4 on a phone: two pairs
+        else p = flip("D4");                                       // end on a block with a big photo
+      } else if (r - k === 1 && !phone) p = "B2";                  // on wide screens never leave a single photo over
+      k = WALL_SIZE[p.slice(0, 2)]; out.push(p); r -= k;
+    }
+    return out;
+  }
+  function buildWall(wall, items, fixed){
+    wall._items = items; wall._plan = fixed;
+    const plan = (typeof fixed === "function" ? fixed() : fixed) || wallPlan(items.length), slots = [];
+    const keepOrder = plan.every(p => p === "F1");   // one photo per row: just keep the story order
+    plan.forEach(p => {
+      const b = document.createElement("div"); b.className = "wblock b-" + p.slice(0, 2) + (p.endsWith("r") ? " r" : "");
+      const k = WALL_SIZE[p.slice(0, 2)], hasBig = /^(A3|D4|F1)/.test(p);
+      for (let j = 0; j < k; j++) slots.push({ b, big: hasBig && j === 0 });
+    });
+    // photos marked big fill the large spots in order, photos marked last close the wall, the rest keep their order
+    const lasts = items.filter(x => x.last), bigs = items.filter(x => x.big && !x.last), rest = items.filter(x => !x.big && !x.last);
+    const n = items.length;
+    slots.forEach((sl, s) => {
+      const x = keepOrder ? items[s] : s >= n - lasts.length ? lasts[s - (n - lasts.length)] : (sl.big && bigs.length) ? bigs.shift() : rest.length ? rest.shift() : bigs.shift();
+      x.el.classList.toggle("wbig", sl.big && !keepOrder);
+      sl.b.appendChild(x.el);
+    });
+    wall.replaceChildren(...new Set(slots.map(sl => sl.b)));
+  }
+  WALL_MQ.addEventListener("change", () => document.querySelectorAll(".wall").forEach(w => w._items && buildWall(w, w._items, w._plan)));
+  // soft fade-in as photos scroll into view
+  function fadeIn(g){
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
+      g.querySelectorAll(".gtile").forEach(t => io.observe(t));
+    } else g.querySelectorAll(".gtile").forEach(t => t.classList.add("in"));
+  }
+  { const aw = document.querySelector("#about-page .wall-about");
+    // About = one wall of the story photos (each with its sentence); the main ones get the big spots, the Instagram photo comes last
+    if (aw) {
+      const entries = [];
+      aw.querySelectorAll(".gtile").forEach(el => {
+        const im = el.querySelector("img"), arch = el.classList.contains("about-archive");
+        const item = { src: im.getAttribute("src"), name: im.alt };
+        const lnk = (href, text, blank) => { const a = document.createElement("a"); a.href = href; a.textContent = text; if (blank) { a.target = "_blank"; a.rel = "noopener"; } return a.outerHTML; };
+        if (el.dataset.u) {   // the underlined words become links in the big view
+          const esc = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+          let html = esc(el.dataset.cat);
+          el.dataset.u.split("|").forEach(w => { html = html.replace(esc(w), w === "Instagram" ? lnk(vals.instagramUrl, w, true) : w === "email" ? lnk(vals.emailUrl, w) : el.dataset.href === "email" ? lnk(vals.emailUrl, w) : lnk(el.dataset.href, w, true)); });   // any other word links to data-href
+          item.capHTML = html;
+        } else item.cap = el.dataset.cat;
+        entries.push({ el, item, big: !arch && !el.dataset.small, last: arch || !!el.dataset.last });   // data-small: a story photo without a big spot
+      });
+      entries.forEach(e => {
+        e.el._item = e.item;
+        e.el.tabIndex = 0; e.el.setAttribute("role", "button"); e.el.setAttribute("aria-label", "View larger: " + e.item.name);
+        // the viewer follows the wall's order; a link in a caption just works
+        const open = ev => { if (ev && ev.target.closest && ev.target.closest("a")) return; const order = [...aw.querySelectorAll(".gtile")]; openViewer(order.map(t => t._item), order.indexOf(e.el)); };
+        e.el.addEventListener("click", ev => { if (ev.target.closest(".credit")) return; open(ev); });
+        e.el.addEventListener("keydown", ev => { if (ev.target.closest("a")) return; if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); open(); } });
+      });
+      // me, full width | Uji + Delft | wheel, coiling, kintsugi | shīsā, full width | wild clay + slip + Pinterest | custom + contact + archive
+      // on phones (no hover): one column, each photo with its line written underneath
+      entries.forEach(e => { const fc = e.el.querySelector("figcaption"); if (fc) { if (e.item.capHTML) fc.innerHTML = e.item.capHTML; else fc.textContent = e.item.cap; } });
+      buildWall(aw, entries, () => {
+        aw.classList.toggle("story", WALL_MQ.matches);
+        return WALL_MQ.matches ? entries.map(() => "F1") : entries.length === 13 ? ["F1", "B2", "C3", "F1", "A3", "A3r"] : null;
+      });
+      fadeIn(aw); hoverLabel(aw);
+    } }
+  // the [category] label that follows the mouse over a photo
+  function hoverLabel(g){
+    let tip = document.querySelector(".gtip");
+    if (!tip) { tip = document.createElement("div"); tip.className = "gtip"; tip.setAttribute("aria-hidden", "true"); document.body.appendChild(tip); }
+    g.addEventListener("mousemove", e => {
+      const t = e.target.closest(".gtile");
+      if (!t || t.dataset.fixed || document.querySelector(".lbox.open")) { tip.classList.remove("on"); return; }   // data-fixed: the line is already shown on the photo
+      const txt = t.dataset.cat;
+      if (!t.dataset.u) tip.textContent = "[" + txt + "]";
+      else {   // underline the words that become links in the big view
+        const parts = ["["]; let rest = txt;
+        t.dataset.u.split("|").forEach(w => { const at = rest.indexOf(w); if (at < 0) return; const em = document.createElement("u"); em.textContent = w; parts.push(rest.slice(0, at), em); rest = rest.slice(at + w.length); });
+        parts.push(rest + "]"); tip.replaceChildren(...parts);
+      }
+      tip.classList.toggle("long", txt.length > 40);
+      const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8);
+      const y = Math.max(e.clientY - tip.offsetHeight - 14, 8);
+      tip.style.transform = "translate(" + x + "px," + y + "px)";
+      tip.classList.add("on");
+    });
+    g.addEventListener("mouseleave", () => tip.classList.remove("on"));
+    g.addEventListener("click", () => tip.classList.remove("on"));
+  }
+  function galleryList(){
+    // every photo of past work (not for sale), in the curated order; shown on the About wall
+    const all = [];
+    SHOP.categories.forEach(c => inGallery.filter(p => p.category === c.key).forEach(p =>
+      (p.images || []).forEach((k, i) => all.push({ key: k, src: p.srcs[i], name: p.name, cat: c.title }))));
+    const byKey = Object.fromEntries(all.map(x => [x.key, x]));
+    const list = [], used = new Set(SHOP.galleryHidden || []);
+    (SHOP.galleryLayout || []).forEach(l => { const x = byKey[l.img]; if (x && !used.has(x.key)) { list.push({ ...x, big: l.big }); used.add(x.key); } });
+    all.forEach(x => { if (!used.has(x.key)) list.push(x); });
+
+    return list;
+  }
+
+  // full-screen photo viewer: arrows, swipe, Esc or a click on the background to close
+  let lb = null, lbList = [], lbAt = 0, lbReturn = null;
+  function openViewer(list, i){
+    if (!lb) {
+      lb = document.createElement("div"); lb.className = "lbox";
+      lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Photo viewer");
+      lb.innerHTML = '<div class="lb-frame"><img alt=""><p class="lb-cap"></p></div><button class="lb-prev" aria-label="Previous photo">&larr;</button><button class="lb-next" aria-label="Next photo">&rarr;</button><button class="lb-close" aria-label="Close">close</button><div class="lb-count"></div>';
+      document.body.appendChild(lb);
+      lb.querySelector(".lb-prev").addEventListener("click", e => { e.stopPropagation(); showAt(lbAt - 1); });
+      lb.querySelector(".lb-next").addEventListener("click", e => { e.stopPropagation(); showAt(lbAt + 1); });
+      lb.querySelector(".lb-close").addEventListener("click", e => { e.stopPropagation(); closeViewer(); });
+      lb.addEventListener("click", e => { if (e.target === lb) closeViewer(); });
+      let sx = null;
+      lb.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
+      lb.addEventListener("touchend", e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 45) showAt(lbAt + (dx < 0 ? 1 : -1)); sx = null; });
+      document.addEventListener("keydown", e => {
+        if (!lb.classList.contains("open")) return;
+        if (e.key === "Escape") closeViewer();
+        else if (e.key === "ArrowRight") showAt(lbAt + 1);
+        else if (e.key === "ArrowLeft") showAt(lbAt - 1);
+      });
+    }
+    lbList = list; lbReturn = document.activeElement;
+    showAt(i);
+    lb.classList.add("open"); document.body.style.overflow = "hidden";
+    const tip = document.querySelector(".gtip"); if (tip) tip.classList.remove("on");
+    lb.querySelector(".lb-close").focus();
+  }
+  function showAt(i){
+    lbAt = (i + lbList.length) % lbList.length;
+    const x = lbList[lbAt], img = lb.querySelector("img");
+    img.src = x.src; img.alt = x.name;
+    const cap = lb.querySelector(".lb-cap"); if (x.capHTML) cap.innerHTML = x.capHTML; else cap.textContent = x.cap || ""; cap.hidden = !(x.cap || x.capHTML);
+    lb.querySelector(".lb-count").textContent = (lbAt + 1) + " / " + lbList.length;
+    lb.classList.toggle("single", lbList.length < 2);
+  }
+  function closeViewer(){
+    lb.classList.remove("open"); document.body.style.overflow = "";
+    if (lbReturn && lbReturn.focus) lbReturn.focus();
+  }
+  function piece(p){
+    const c = catByKey[p.category];
+    crumbs.hidden = false;
+    if (p.gallery) {
+      crumbs.innerHTML = '<a href="#about">about</a> / <span></span>';
+      crumbs.lastChild.textContent = c.title;
+    } else {
+      crumbs.innerHTML = '<a href="#">Collections</a> / <a></a>';
+      crumbs.firstChild.addEventListener("click", e => { e.preventDefault(); history.pushState(null, "", location.pathname + location.search); render(true); });
+      crumbs.lastChild.href = "#" + c.id; crumbs.lastChild.textContent = c.title;
+    }
+    title.textContent = p.name; title.hidden = false; intro.hidden = true;
+    let action;
+    if (p.soldOut) action = '<span class="btn" aria-disabled="true">sold out</span>';
+    else if (p.stripeLink) action = '<a class="btn" target="_blank" rel="noopener">buy now</a>';
+    else action = '<span class="btns"><a class="btn" target="_blank" rel="noopener">order via instagram</a><a class="btn mail">order via email</a></span>';   // until the piece has a Stripe link
+    if (p.gallery) action = "";
+    const el = document.createElement("div"); el.className = "piece";
+    el.innerHTML =
+      '<div class="pwrap"><div class="photos"></div><button class="pnav prev" type="button" aria-label="Previous photo">[\u2190]</button><button class="pnav next" type="button" aria-label="Next photo">[\u2192]</button></div>' +
+      '<div class="info"><h2></h2><p class="price"></p><p class="details"></p><div class="desc"></div>' + action +
+      '<div class="note"></div></div>';
+    // every photo of the piece, large, one under the other (a swipe row on phones); a click opens the viewer
+    const photos = el.querySelector(".photos"), list = p.srcs.map(src => ({ src, name: p.name }));
+    if (p.srcs.length === 1) photos.classList.add("single");
+    p.srcs.forEach((src, i) => {
+      const im = document.createElement("img");
+      im.src = src; im.alt = p.name + (p.srcs.length > 1 ? ", photo " + (i + 1) + " of " + p.srcs.length : "");
+      im.loading = i ? "lazy" : "eager"; im.tabIndex = 0;
+      im.addEventListener("click", () => openViewer(list, i));
+      im.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openViewer(list, i); } });
+      photos.appendChild(im);
+    });
+    {   // arrows for mouse users: step one photo at a time, hidden at either end
+      const [bp, bn] = el.querySelectorAll(".pnav"), step = () => photos.firstElementChild.offsetWidth + 6;
+      const upd = () => { const max = photos.scrollWidth - photos.clientWidth; bp.hidden = photos.scrollLeft < 4; bn.hidden = photos.scrollLeft > max - 4 || max < 4; };
+      bp.addEventListener("click", () => photos.scrollBy({ left: -step() }));
+      bn.addEventListener("click", () => photos.scrollBy({ left: step() }));
+      photos.addEventListener("scroll", upd, { passive: true }); requestAnimationFrame(upd); photos.addEventListener("load", upd, true);
+    }
+    el.querySelector("h2").textContent = p.name;
+    const pr = el.querySelector(".price"); pr.textContent = priceText(p); if (p.soldOut) pr.classList.add("sold");
+    el.querySelector(".details").textContent = p.details;
+    {   // short notes in brackets, like the About page; falls back to the description
+      const d = el.querySelector(".desc");
+      // first what the piece is, then the facts (dimensions, care) as a small label list
+      if (p.notes && p.plainNotes) {
+        const t = p.notes.join(", "), q = document.createElement("p"); q.className = "prose";
+        q.textContent = t.charAt(0).toUpperCase() + t.slice(1) + "."; d.appendChild(q);
+      } else if (p.notes) p.notes.forEach(t => { const q = document.createElement("p"); q.textContent = "[" + t + "]"; d.appendChild(q); });
+      const facts = document.createElement("dl"); facts.className = "facts";
+      [p.dimensions ? ["dimensions", p.dimensions] : null, ["care", p.careNote || SHOP.careNote]].filter(Boolean).forEach(   // dimensions only once a piece has them
+        ([k, v]) => {
+        const dt = document.createElement("dt"), dd = document.createElement("dd"); dt.textContent = k; if (k === "care") v.split(" · ").forEach(t => dd.appendChild(Object.assign(document.createElement("span"), { textContent: t }))); else dd.textContent = v; facts.append(dt, dd);
+      });
+      d.after(facts);   // its own block: right column on laptops, under the description on phones
+      if (!p.notes) d.prepend(Object.assign(document.createElement("p"), { className: "prose", textContent: p.description }));
+    }
+    {   // small print: handmade, shipping, payment, returns
+      const nt = el.querySelector(".note");
+      [SHOP.handmadeNote, SHOP.shippingNote, SHOP.shippingCost, p.stripeLink ? SHOP.paymentNote : "", SHOP.returnsNote, SHOP.returnShipNote].filter(Boolean).forEach(t => {
+        const q = document.createElement("p"); q.textContent = "* " + t; nt.appendChild(q);   // small print, footnote style
+      });
+    }
+    if (p.gallery) { el.querySelector(".price").remove(); el.querySelector(".note").remove(); }
+    const btn = el.querySelector("a.btn"); if (btn) btn.href = p.stripeLink || vals.instagramUrl;
+    const mail = el.querySelector("a.btn.mail"); if (mail) mail.href = vals.emailUrl + "?subject=" + encodeURIComponent("order: " + p.name);   // the piece's name in the subject
+    view.replaceChildren(el);
+    if (!p.gallery) {                                       // [← previous piece] [next piece →], looping within the category
+      // all pieces in menu order (flood, tide, ebb): the last piece of one collection leads to the first of the next
+      const sib = SHOP.categories.flatMap(cc => forSale.filter(x => x.category === cc.key)), at = sib.indexOf(p), n = sib.length;
+      if (n > 1) {
+        const nv = document.createElement("nav"); nv.className = "catnav"; nv.setAttribute("aria-label", "Other pieces");
+        nv.innerHTML = '<span><a></a></span><span><a></a></span>';
+        const pv = sib[(at - 1 + n) % n], nx = sib[(at + 1) % n], [a1, a2] = nv.querySelectorAll("a");
+        a1.href = "#" + pv.slug; a1.textContent = "\u2190 " + pv.name;
+        a2.href = "#" + nx.slug; a2.textContent = nx.name + " \u2192";
+        if (n === 2) a1.parentNode.replaceChildren();          // only two pieces: one arrow to the other piece is enough
+        nv.classList.add("piecenav");
+        view.appendChild(nv);
+        // laptops: the same arrows sit at the top right, on the breadcrumb row
+        // previous piece on the left, the breadcrumb in the middle, next piece on the right
+        const trail = document.createElement("span"); trail.className = "trail";   // middle stays empty: the menu already shows the collection
+        crumbs.replaceChildren();
+        const tp = document.createElement("span"), tn = document.createElement("span");
+        tp.className = "topnav prev"; tn.className = "topnav next";
+        if (n !== 2) tp.append(a1.cloneNode(true));
+        tn.append(a2.cloneNode(true));
+        crumbs.append(tp, trail, tn);
+      }
+    }
+    return p.gallery ? "about" : c.id;
+  }
+
+  let first = true;
+  function render(scroll){
+    const h = location.hash.slice(1);
+    if (h === "gallery") { history.replaceState(null, "", "#about"); return render(scroll); }   // the Gallery is now part of About
+    const tipEl = document.querySelector(".gtip"); if (tipEl) tipEl.classList.remove("on");   // no hover label left over from the previous page
+    if (h === "about") {                                   // About is its own page: only the About text below the title
+      document.getElementById("shop").hidden = true;
+      crumbs.hidden = true; crumbs.replaceChildren();
+      document.getElementById("about-page").hidden = false;
+      document.querySelector(".hero").hidden = false;   // the title image shows on every page
+      Object.entries(navLinks).forEach(([id, a]) => { if (id === "about") a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+      document.title = "About · " + SHOP.studioName;
+      if (!first) toMenu();   // opening the site lands on About with the title image in full view
+      pageFade(document.getElementById("about-page"));
+      first = false; return;
+    }
+    document.getElementById("shop").hidden = false;
+    let active = "";
+    crumbs.hidden = true; crumbs.replaceChildren(); title.hidden = false;   // clear the arrows from the last piece title.classList.toggle("as-group", !!catById[h]);
+    if (bySlug[h]) {
+      active = piece(bySlug[h]);
+      document.title = bySlug[h].name + " · " + SHOP.studioName;
+    } else if (catById[h] && forSale.some(p => p.category === catById[h].key)) {   // a category with nothing for sale opens the home page
+      const c = catById[h]; active = c.id;
+      title.textContent = c.title; intro.textContent = c.intro; intro.hidden = false;   // what the category means, as a quiet subtitle
+      grid(forSale.filter(p => p.category === c.key));
+      // arrows to the previous / next shop category, below the pieces
+      const shopCats = SHOP.categories.filter(x => forSale.some(p => p.category === x.key));
+      const at = shopCats.indexOf(c), nC = shopCats.length;
+      const prev = nC > 1 ? shopCats[(at - 1 + nC) % nC] : null, next = nC > 1 ? shopCats[(at + 1) % nC] : null;   // loops around
+      const catNav = () => {
+        const n = document.createElement("nav"); n.className = "catnav"; n.setAttribute("aria-label", "Other categories");
+        n.innerHTML = '<span></span><span></span>';
+        if (prev) { const a = document.createElement("a"); a.href = "#" + prev.id; a.textContent = "← " + prev.title; n.firstChild.appendChild(a); }
+        if (next) { const a = document.createElement("a"); a.href = "#" + next.id; a.textContent = next.title + " →"; n.lastChild.appendChild(a); }
+        return n;
+      };
+      view.append(catNav());   // arrows only below the pieces
+      document.title = c.title + " · " + SHOP.studioName;
+    } else {
+      title.textContent = "Collections"; intro.hidden = true;
+      categoryGrid();
+      document.title = SHOP.studioName;
+    }
+    Object.entries(navLinks).forEach(([id, a]) => { if (id === active) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    document.getElementById("about-page").hidden = true;   // About only shows on its own page
+    document.querySelector(".hero").hidden = false;   // the title image shows on every page
+    if (scroll || (first && h)) toMenu();
+    pageFade(document.getElementById("shop"));
+    markLoaded();
+    first = false;
+  }
+  // a new page opens with the menu at the top of the screen; the title image is just above it
+  function toMenu(){ window.scrollTo(0, document.querySelector(".hero").offsetHeight); }
+  // a short, soft fade when moving between pages
+  function pageFade(el){ /* page transition switched off; set PAGE_FADE = true to bring it back */ if (!PAGE_FADE || first) return; el.classList.remove("pg-in"); void el.offsetWidth; el.classList.add("pg-in"); }
+  const PAGE_FADE = false;
+  // "↑ Top" at the bottom of the page: in the middle of the arrows, or on its own under a wall
+  function addTopLink(){
+    const a = document.createElement("a"); a.href = "#"; a.className = "totop"; a.textContent = "\u2191 Top";
+    a.addEventListener("click", e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
+    const nv = view.querySelector(".catnav");
+    if (nv) { const mid = document.createElement("span"); mid.className = "top-mid"; mid.appendChild(a); nv.insertBefore(mid, nv.lastChild); }
+    else if (view.querySelector(".gallery-grid, .wall")) { const pdiv = document.createElement("p"); pdiv.className = "top-alone"; pdiv.appendChild(a); view.appendChild(pdiv); }
+  }
+  // photos fade in once they have loaded, over a pale clay placeholder
+  document.addEventListener("load", e => { if (e.target.tagName === "IMG") e.target.classList.add("loaded"); }, true);
+  function markLoaded(){ requestAnimationFrame(() => document.querySelectorAll("#view img").forEach(i => { if (i.complete && i.naturalWidth) i.classList.add("loaded"); })); }
+  // title photo slideshow: a new photo every few seconds (stays on the first one if the visitor prefers less motion)
+  document.querySelectorAll(".hero .slide[data-img]").forEach(s => { s.src = IMAGES[s.dataset.img]; });
+  const slides = [...document.querySelectorAll(".hero .slide")];
+  let cur = 0, timer = null;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const next = () => { slides[cur].classList.remove("on"); cur = (cur + 1) % slides.length; slides[cur].classList.add("on"); };
+  const start = () => { if (!timer && slides.length > 1 && !reduce.matches && !document.hidden) timer = setInterval(next, 5000); };
+  const stop = () => { clearInterval(timer); timer = null; };
+  document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
+  start();
+
+  window.addEventListener("hashchange", () => render(location.hash.slice(1) !== "about"));
+  render(false);   // the site opens on the home page (shop wall), title image in full view
+})();
+</script>
+
+<script>
+/* lighter photos: phones and small tiles load a 600px or 1000px copy, the big view keeps the full photo */
+(() => {
+  const SIZES = {"sbowl1angle":[[600,1000],1400],"bowl6front":[[600,1000],1400],"bowl6angle":[[600,1000],1400],"bowl6drips":[[600,1000],1400],"bowl6inside":[[600,1000],1400],"cup2front":[[600,1000],1400],"cup2close":[[600,1000],1400],"cup3side":[[600,1000],1400],"cup3angle":[[600,1000],1400],"cup3foot":[[600,1000],1400],"cup4front":[[600,1000],1400],"cup4angle":[[600,1000],1400],"cup4side":[[600,1000],1400],"scup2side":[[600,1000],1400],"scup2angle":[[600,1000],1400],"cup1side":[[600,1000],1400],"cup1angle":[[600,1000],1400],"cup1handle":[[600,1000],1400],"cup1foot":[[600,1000],1400],"bowl6angle":[[600,1000],1400],"bowl6top":[[600,1000],1400],"bowl6under":[[600,1000],1400],"bowl6foot":[[600,1000],1400],"bowl5front":[[600,1000],1400],"bowl5angle":[[600,1000],1400],"bowl5top":[[600,1000],1400],"bowl5rim":[[600,1000],1400],"bowl5foot":[[600,1000],1400],"bowl4leaf":[[600,1000],1400],"bowl4tilt":[[600,1000],1400],"bowl4top":[[600,1000],1400],"bowl4detail":[[600,1000],1400],"bowl4foot":[[600,1000],1400],"bowl3top":[[600,1000],1400],"bowl3side":[[600,1000],1400],"bowl3foot":[[600,1000],1400],"blueTop":[[600,1000],1400],"blueUnder":[[600,1000],1400],"bowlsCard":[[600,1000],1400],"cup-blue-line":[[600,1000],1400],"cupFoot":[[600,1000],1400],"cupFront":[[600,1000],1400],"cupLine":[[600,1000],1400],"cuppies1":[[600,1000],1400],"cuppies3":[[600,1000],1400],"custom-bowls":[[600,1000],1400],"garden2":[[600,1000],1400],"gardenFoot":[[600,1000],1400],"gardenGlaze":[[600,1000],1400],"kintsugi":[[600,1000],1400],"kitty":[[600,1000],1400],"matcha1":[[600,1000],1400],"matcha3":[[600,1000],1400],"plateSide":[[600,1000],1400],"plateTop":[[600,1000],1400],"plateUnder":[[600,1000],1400],"purpleFoot":[[600,1000],1400],"purpleFront":[[600,1000],1400],"ramen1":[[600,1000],1400],"ramen2":[[600,1000],1400],"roundDetail":[[600,1000],1400],"roundGroup":[[600],935],"shisa-wide":[[600,1000],1920],"silvia-throwing-wide":[[600,1000],1920],"slip":[[600,1000],1400],"teal1":[[600,1000],1400],"teal2":[[600,1000],1400],"tealbowl1":[[600,1000],1400],"tealbowl2":[[600,1000],1400],"tealin1":[[600,1000],1400],"tealin2":[[600,1000],1400],"title-signature":[[600,1000],1700],"tulipVase":[[600,1000],1400],"vase1":[[600,1000],1400],"vase1a":[[600,1000],1200],"vase1b":[[600,1000],1200],"vase1c":[[600,1000],1200],"vase2":[[600,1000],1400],"vase2a":[[600,1000],1200],"vase2b":[[600,1000],1200],"vase2c":[[600,1000],1200],"vase3":[[600,1000],1400],"vase3a":[[600,1000],1200],"vase4a":[[600,1000],1200],"vase4b":[[600,1000],1200],"vase5a":[[600,1000],1200],"vase5b":[[600,1000],1200],"vase6a":[[600,1000],1200],"vase6b":[[600,1000],1200],"vase7a":[[600,1000],1200],"vase7b":[[600,1000],1200],"vase7c":[[600,1000],1200]};   // photo: [[smaller copies], full width]
+  const fit = img => {
+    const m = /(?:^|\/)photos\/([A-Za-z0-9_-]+)\.jpg$/.exec(img.getAttribute("src") || "");
+    if (!m || img.dataset.rs === m[1] || img.closest(".lbox")) return;
+    const e = SIZES[m[1]]; if (!e || !e[0].length) return;
+    const w = Math.round(img.getBoundingClientRect().width);
+    img.sizes = w > 0 ? w + "px" : "100vw";
+    img.srcset = e[0].map(t => "photos/w" + t + "/" + m[1] + ".jpg " + t + "w").concat("photos/" + m[1] + ".jpg " + e[1] + "w").join(", ");
+    img.dataset.rs = m[1];
+  };
+  const scan = root => (root.tagName === "IMG" ? [root] : root.querySelectorAll ? root.querySelectorAll("img") : []).forEach(fit);
+  new MutationObserver(list => list.forEach(r => {
+    if (r.type === "attributes") { delete r.target.dataset.rs; r.target.removeAttribute("srcset"); fit(r.target); }
+    else r.addedNodes.forEach(n => n.nodeType === 1 && requestAnimationFrame(() => scan(n)));
+  })).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ["src"] });
+  const all = () => scan(document.body);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => requestAnimationFrame(all)); else requestAnimationFrame(all);
+})();
+</script>
+</body>
+</html>
